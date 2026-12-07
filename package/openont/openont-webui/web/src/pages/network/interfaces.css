@@ -1,0 +1,399 @@
+/* Shared Operate styles for Core Network pages (Interfaces, DHCP, Flow Offload, SQM).
+   Theme tokens only, so light and dark modes follow the active theme cleanly.
+   Layout geometry (.oi-title, .oi-section, .oi-h, .oi-table, .oi-field 148px, .oi-foot 164px)
+   aligns with src/theme/index.css without overriding its unified grid or typography. */
+
+.oi-page {
+	max-width: 960px;
+}
+
+/* Table cell & inline text helpers */
+.oi-mono {
+	font-family: var(--font-mono);
+	font-size: 12.5px;
+}
+.oi-num {
+	font-variant-numeric: tabular-nums;
+}
+.oi-faint {
+	color: var(--bw-gray-500);
+}
+.oi-link-state {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+}
+
+/* Inline alert banners (danger / info / warn) */
+.oi-alert {
+	padding: 10px 14px;
+	margin: 0 0 16px;
+	border-radius: var(--radius-sm);
+	font-size: 13px;
+	line-height: 1.45;
+}
+.oi-alert-danger {
+	background: var(--bw-danger-bg);
+	border: 1px solid rgba(225, 29, 72, 0.28);
+	color: var(--bw-danger);
+}
+.oi-alert-info {
+	background: var(--bw-info-bg);
+	border: 1px solid rgba(26, 127, 212, 0.25);
+	color: var(--bw-blue-700);
+}
+.oi-alert-warn {
+	background: var(--bw-warn-bg);
+	border: 1px solid rgba(217, 119, 6, 0.28);
+	color: var(--bw-warn);
+}
+
+/* Tab sub-elements & "+ New" tab action (rail & tab rules live in src/theme/index.css) */
+.oi-tab-name {
+	font-family: var(--font-mono);
+}
+.oi-tab-type {
+	font-size: 11.5px;
+	font-weight: 500;
+	color: inherit;
+	opacity: 0.7;
+}
+.oi-tab[aria-selected='true'] .oi-tab-type {
+	opacity: 0.85;
+}
+.oi-tabs > .oi-tab.oi-tab-new {
+	background: var(--o-tint-1);
+	color: var(--bw-gray-900);
+	border: 0;
+	border-radius: var(--radius-sm);
+	box-shadow: none;
+	font-weight: 500;
+}
+.oi-tabs > .oi-tab.oi-tab-new:hover {
+	background: var(--o-tint-2);
+	color: var(--bw-gray-900);
+	box-shadow: none;
+}
+.oi-tabs > .oi-tab.oi-tab-new:active {
+	background: var(--o-tint-3);
+	box-shadow: none;
+}
+.oi-tabs > .oi-tab.oi-tab-new:focus {
+	box-shadow: none;
+}
+.oi-tabs > .oi-tab.oi-tab-new[aria-selected='true'],
+.oi-tabs > .oi-tab.oi-tab-new[aria-selected='true']:hover,
+.oi-tabs > .oi-tab.oi-tab-new[aria-selected='true']:active {
+	background: var(--o-sel-bg);
+	color: var(--o-sel-fg);
+	border: 0;
+	box-shadow: none;
+	font-weight: 600;
+}
+
+/* Tab panels */
+.oi-panel {
+	padding-top: 20px;
+}
+.oi-panel[hidden] {
+	display: none;
+}
+.oi-panel-head {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px 10px;
+	margin-bottom: 20px;
+	font-size: 13px;
+	color: var(--bw-gray-700);
+}
+.oi-status-text {
+	color: var(--bw-gray-500);
+	font-variant-numeric: tabular-nums;
+}
+.oi-empty {
+	margin: 0;
+	font-size: 13px;
+	color: var(--bw-gray-500);
+}
+
+/* Subtle destructive action aligned right in panel headers */
+.oi-del {
+	display: inline-flex;
+	align-items: center;
+	height: 30px;
+	margin-left: auto;
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--radius-sm);
+	background: transparent;
+	box-shadow: none;
+	color: var(--o-dng-fg);
+	font: inherit;
+	font-size: 12.5px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background var(--dur-fast) var(--ease-out);
+}
+.oi-del:hover {
+	background: var(--o-dng-bg);
+	box-shadow: none;
+}
+.oi-del:active {
+	background: var(--o-dng-bg-active);
+	box-shadow: none;
+}
+.oi-del:focus {
+	box-shadow: none;
+}
+.oi-del:focus-visible {
+	outline: 2px solid var(--bw-danger);
+	outline-offset: 1px;
+}
+
+/* Form rows (.oi-field / .oi-control / .oi-foot geometry lives in src/theme/index.css) */
+.oi-inline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	min-height: 34px;
+	gap: 6px 10px;
+	font-size: 13px;
+	color: var(--bw-gray-700);
+}
+.oi-link,
+.oi-link-btn {
+	color: var(--bw-blue-600);
+	text-decoration: none;
+}
+.oi-link:hover,
+.oi-link-btn:hover {
+	text-decoration: underline;
+	box-shadow: none;
+}
+.oi-link-btn:focus {
+	box-shadow: none;
+}
+.oi-link-btn {
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	font: inherit;
+	cursor: pointer;
+}
+
+/* Member ports (removable chips) and port toggles (new interface) */
+.oi-ports {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	min-height: 34px;
+	gap: 6px;
+}
+.oi-port,
+.oi-pick span {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 30px;
+	padding: 0 10px;
+	box-sizing: border-box;
+	border: 1px solid var(--bw-gray-200);
+	border-radius: var(--radius-sm);
+	background: var(--bw-gray-50);
+	font-family: var(--font-mono);
+	font-size: 12.5px;
+	color: var(--bw-gray-700);
+	transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.oi-port {
+	padding-right: 4px;
+}
+.oi-port button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	box-shadow: none;
+	color: var(--bw-gray-500);
+	font-size: 15px;
+	line-height: 1;
+	cursor: pointer;
+	transition: background var(--dur-fast) var(--ease-out);
+}
+.oi-port button:hover {
+	color: var(--o-dng-fg);
+	background: var(--o-dng-bg);
+	box-shadow: none;
+}
+.oi-port button:focus {
+	box-shadow: none;
+}
+.oi-ports > select.o-input {
+	flex: 0 0 auto;
+	width: auto;
+	height: 30px;
+	padding: 0 8px;
+	font-size: 12.5px;
+}
+.oi-pick {
+	position: relative;
+	cursor: pointer;
+}
+.oi-pick input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+.oi-pick:hover span {
+	border-color: var(--bw-gray-300);
+	color: var(--bw-gray-900);
+}
+.oi-pick input:checked + span {
+	border-color: var(--bw-blue-500);
+	background: var(--bw-info-bg);
+	color: var(--bw-blue-700);
+}
+.oi-pick input:focus-visible + span {
+	outline: 2px solid var(--bw-blue-400);
+	outline-offset: 1px;
+}
+
+/* Radio option list (Flow Offload mode selector) */
+.oi-radio-group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-width: 340px;
+}
+.oi-radio-opt {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 38px;
+	padding: 8px 12px;
+	box-sizing: border-box;
+	border: 1px solid var(--bw-gray-200);
+	border-radius: var(--radius-sm);
+	background: var(--bw-white);
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--bw-gray-900);
+	cursor: pointer;
+	transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.oi-radio-opt:hover:not(.is-disabled) {
+	border-color: var(--bw-gray-300);
+	background: var(--bw-gray-50);
+}
+.oi-radio-opt.is-selected {
+	border-color: var(--bw-blue-500);
+	background: var(--bw-info-bg);
+}
+.oi-radio-opt.is-disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+	background: var(--bw-gray-50);
+}
+.oi-radio-opt input[type='radio'] {
+	flex: none;
+	width: 15px;
+	height: 15px;
+	margin: 0;
+	accent-color: var(--bw-blue-600);
+	cursor: inherit;
+}
+.oi-radio-label {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.oi-radio-tag {
+	flex: none;
+	font-size: 11.5px;
+	font-weight: 500;
+	color: var(--bw-blue-700);
+}
+.oi-radio-tag-off {
+	color: var(--bw-gray-500);
+}
+
+/* Warning list (Flow Offload capability warnings) */
+.oi-warn-box {
+	padding: 10px 14px;
+	margin: 0;
+	border-radius: var(--radius-sm);
+	background: var(--bw-warn-bg);
+	border: 1px solid rgba(217, 119, 6, 0.25);
+	color: var(--bw-gray-700);
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+.oi-warn-box ul {
+	margin: 0;
+	padding-left: 18px;
+}
+.oi-warn-box li + li {
+	margin-top: 4px;
+}
+
+/* Nested sub-tabs inside a queue panel (SQM) */
+.oi-subtabs .cbi-tabmenu {
+	margin: 0 0 18px;
+}
+
+/* Dark mode refinements for elevated surfaces & contrast */
+:root[data-darkmode='true'] .oi-port,
+:root[data-theme='dark'] .oi-port,
+:root[data-darkmode='true'] .oi-pick span,
+:root[data-theme='dark'] .oi-pick span {
+	background: var(--bw-gray-100);
+}
+:root[data-darkmode='true'] .oi-pick input:checked + span,
+:root[data-theme='dark'] .oi-pick input:checked + span {
+	background: var(--bw-info-bg);
+	border-color: var(--bw-blue-500);
+	color: var(--bw-blue-500);
+}
+:root[data-darkmode='true'] .oi-link,
+:root[data-theme='dark'] .oi-link,
+:root[data-darkmode='true'] .oi-link-btn,
+:root[data-theme='dark'] .oi-link-btn,
+:root[data-darkmode='true'] .oi-radio-tag:not(.oi-radio-tag-off),
+:root[data-theme='dark'] .oi-radio-tag:not(.oi-radio-tag-off) {
+	color: var(--bw-blue-500);
+}
+:root[data-darkmode='true'] .oi-alert-info,
+:root[data-theme='dark'] .oi-alert-info {
+	color: var(--bw-blue-400);
+	border-color: rgba(77, 163, 239, 0.35);
+}
+:root[data-darkmode='true'] .oi-alert-danger,
+:root[data-theme='dark'] .oi-alert-danger {
+	border-color: rgba(251, 113, 133, 0.35);
+}
+:root[data-darkmode='true'] .oi-alert-warn,
+:root[data-theme='dark'] .oi-alert-warn,
+:root[data-darkmode='true'] .oi-warn-box,
+:root[data-theme='dark'] .oi-warn-box {
+	border-color: rgba(251, 191, 36, 0.3);
+}
+:root[data-darkmode='true'] .oi-radio-opt,
+:root[data-theme='dark'] .oi-radio-opt {
+	background: var(--bw-gray-100);
+}
+:root[data-darkmode='true'] .oi-radio-opt:hover:not(.is-disabled),
+:root[data-theme='dark'] .oi-radio-opt:hover:not(.is-disabled) {
+	background: var(--bw-white);
+}
+:root[data-darkmode='true'] .oi-radio-opt.is-selected,
+:root[data-theme='dark'] .oi-radio-opt.is-selected {
+	background: var(--bw-info-bg);
+	border-color: var(--bw-blue-500);
+}

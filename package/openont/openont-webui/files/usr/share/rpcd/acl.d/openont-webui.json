@@ -1,0 +1,67 @@
+{
+	"unauthenticated": {
+		"description": "Sign in to the OpenONT web interface",
+		"read": {
+			"ubus": {
+				"session": [ "access", "login" ]
+			}
+		}
+	},
+	"openont-webui": {
+		"description": "OpenONT web interface",
+		"read": {
+			"ubus": {
+				"session": [ "access", "destroy" ],
+				"system": [ "board", "info" ],
+				"file": [ "read" ],
+				"openont": [
+					"status", "overview", "history", "dpi_status",
+					"iface_status", "dhcp_status", "dhcp_leases",
+					"ipgroup_list", "portmap_list", "dmz_list",
+					"offload_detect", "offload_status",
+					"dns_status", "dns_upstream_list", "dns_domain_list", "dns_filter_list",
+					"dns_blocklist_list", "dns_rewrite_list", "dns_client_list", "dns_accel_list", "dns_log",
+					"sqm_list",
+					"sys_info", "sys_time_get", "sys_log", "sys_backup_list", "sys_upgrade_check",
+					"page_overview", "live_overview", "page_dpi", "live_dpi",
+					"page_network", "page_nat", "page_dns", "page_offload", "page_system"
+				]
+			},
+			"file": {
+				"/tmp/openont-backup.tar.gz": [ "read" ]
+			},
+			"uci": [ "network", "dhcp", "firewall", "system", "openont", "openont-dns", "sqm" ]
+		},
+		"write": {
+			"ubus": {
+				"file": [ "write" ],
+				"openont": [
+					"iface_create", "iface_ports", "iface_delete", "iface_proto",
+					"dhcp_pool_set", "dhcp_static_set", "dhcp_static_del",
+					"ipgroup_set", "ipgroup_del",
+					"portmap_add", "portmap_del", "portmap_enable", "portmap_disable",
+					"dmz_add", "dmz_del", "dmz_enable", "dmz_disable",
+					"offload_set",
+					"pppoe_dial", "pppoe_hangup", "pppoe_redial",
+					"dns_set",
+					"dns_upstream_set", "dns_upstream_del",
+					"dns_domain_set", "dns_domain_del",
+					"dns_filter_set", "dns_filter_del",
+					"dns_blocklist_set", "dns_blocklist_del",
+					"dns_rewrite_set", "dns_rewrite_del",
+					"dns_client_set", "dns_client_del",
+					"dns_accel_set", "dns_accel_del", "dns_accel_cfg",
+					"sqm_set", "sqm_del",
+					"sys_password_set", "sys_hostname_set", "sys_time_set",
+					"sys_backup", "sys_restore",
+					"sys_reboot", "sys_reset", "sys_upgrade_apply"
+				]
+			},
+			"file": {
+				"/tmp/firmware.bin": [ "write" ],
+				"/tmp/backup.tar.gz": [ "write" ]
+			},
+			"uci": [ "network", "dhcp", "firewall", "openont", "openont-dns", "sqm" ]
+		}
+	}
+}

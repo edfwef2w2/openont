@@ -105,7 +105,6 @@ done
 
 if [ $FOUND_BUG == "1" ]
     then
-    # Notify LUCI somehow?
     echo "bugcheck.sh found an issue to be reported" > /dev/kmsg
     echo "See $CRASHDIR for details on how to report this" > /dev/kmsg
     # Let calling code know something was wrong.

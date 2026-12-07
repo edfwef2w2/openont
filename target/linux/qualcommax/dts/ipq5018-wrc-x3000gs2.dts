@@ -358,7 +358,7 @@
 
 /*
  * ath11k Wi-Fi consumes too large memory spaces and too few spaces are
- * available for users. To prevent OOM when using LuCI or other softwares,
+ * available for users. To prevent OOM when running other software,
  * disable Wi-Fi related peripherals at the moment.
  */
 &q6v5_wcss {

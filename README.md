@@ -11,13 +11,38 @@ Repository: https://github.com/edfwef2w2/openont
 - Port roles `lanN` / `wanN`; **one LAN may bind multiple eth** (bridge)
 - Port mapping and DMZ (split from firewall UI)
 - **Allow-access IP groups** for port mapping
-- Custom OpenONT theme; **Status → Overview** is the OpenONT dashboard (replaces stock LuCI status overview)
-- No wireless NIC / Wi-Fi stack in source (no mac80211, hostapd, or in-tree PCIe Wi-Fi drivers); no package-manager / theme switcher in UI
+- Own web UI (`openont-webui`), served as static files; works offline
+- No wireless NIC / Wi-Fi stack in source (no mac80211, hostapd, or in-tree PCIe Wi-Fi drivers)
+
+## Web UI
+
+`package/openont/openont-webui` is the whole web interface.
+
+- **Frontend** (`web/`): SolidJS + Vite + UnoCSS, Lucide icons, uPlot charts.
+  It is prebuilt into `files/www/` and committed, so the firmware build does
+  not need Node. uhttpd serves it as `/www`; nothing runs as CGI.
+- **Backend**: rpcd ucode plugin `files/usr/share/rpcd/ucode/openont.uc`
+  (ubus object `openont`). It keeps every method of the old exec plugin with
+  the same arguments. Status, overview, history, DPI, SQM and system methods
+  run in-process. The others call the same shell libraries as the CLI tools.
+  `page_*` methods return a whole page in one call.
+- **ACL**: `files/usr/share/rpcd/acl.d/openont-webui.json`.
+
+```sh
+cd package/openont/openont-webui/web
+npm ci
+npm run dev:mock     # local UI against mock data, no device needed
+OPENONT_TARGET=http://192.168.1.1 npm run dev   # proxy /ubus to a device
+npm run typecheck && npm run build              # rebuild files/www
+npm run i18n         # list strings without a Chinese translation
+```
+
+Commit `files/www` together with the source change; CI fails if they
+differ. Build budget: first load ≤ 60 KB gzip, each route chunk ≤ 30 KB.
 
 ## Interfaces (CLI ≡ Web)
 
-Web: **Network → Interfaces** (replaces the stock LuCI Interfaces page, which
-the build strips with `scripts/openont/strip-luci-network.sh`).
+Web: **Network → Interfaces**.
 
 Each setting has exactly one owner:
 
@@ -51,8 +76,7 @@ its own dynamic `wanN_6`.
 
 ## DHCP (CLI ≡ Web)
 
-Web: **Network → DHCP** (replaces the stock DHCP and DNS page; DNS is
-**Network → DNS**).
+Web: **Network → DHCP** (DNS is **Network → DNS**).
 
 ```sh
 openont-dhcp list
@@ -119,7 +143,7 @@ Categories match historical names: `http` `video` `game` `download` `file` `im` 
 
 ## PPPoE dial / redial
 
-Web: Connect / Disconnect / Reconnect buttons on the WAN card in **Network → Interfaces**
+Web: Dial / Hang up / Redial buttons on the WAN panel in **Network → Interfaces**
 
 ```sh
 openont-address pppoe wan1 user pass   # configure first
@@ -140,12 +164,14 @@ make -j$(nproc)
 
 ## Internationalization
 
-UI strings use English msgids with LuCI `_()` / `translate()` and gettext catalogues:
+UI strings are English source strings passed to `t()`. Chinese translations
+live in `web/src/i18n/zh-CN*.json`: `zh-CN.json` is the base catalogue,
+the other files hold strings added per area. A key with
+no translation shows the English text. CI fails if a string has no Chinese
+translation (`npm run i18n` lists them).
 
-- `package/openont/luci-mod-openont/po/templates/openont.pot`
-- `package/openont/luci-mod-openont/po/zh_Hans/openont.po` → package `luci-i18n-openont-zh-cn` (via `feeds/luci/luci.mk`)
-
-RPC returns structured fields (`enabled`, `link`, `uptime_sec`, `src_wan: "all"`); the Web UI translates labels. Select language under **System → Language and Style** (install the matching `luci-i18n-*` packages).
+RPC returns structured fields (`enabled`, `link`, `uptime_sec`); the UI
+translates labels. Switch language from the button in the page header.
 
 ## CI
 
@@ -153,7 +179,7 @@ Only two workflows under `.github/workflows/`:
 
 | Workflow | File | When |
 |----------|------|------|
-| **Build Smoke** | `build-smoke.yml` | push / PR — paths, shell syntax, i18n checks |
+| **Build Smoke** | `build-smoke.yml` | push / PR — paths, shell syntax, rpcd ACL, web UI typecheck / build / size / i18n |
 | **Build Images** | `build.yml` | after Smoke succeeds on `main`/`master` (**all** targets); or manual / tag `v*` |
 
 Auto chain: **Build Smoke (success on main/master) → Build Images (`all`)**.  

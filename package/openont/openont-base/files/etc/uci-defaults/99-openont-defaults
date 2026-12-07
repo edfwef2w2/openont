@@ -51,23 +51,7 @@ uci -q commit firewall
 uci -q delete wireless
 rm -f /etc/config/wireless
 
-# Force OpenONT as the only registered LuCI theme
-uci -q set luci.themes.OpenONT=/luci-static/openont
-uci -q set luci.main.mediaurlbase=/luci-static/openont
-for opt in $(uci -q show luci.themes 2>/dev/null | sed -n 's/^luci\.themes\.\([^=]*\)=.*/\1/p'); do
-	[ "$opt" = "OpenONT" ] && continue
-	uci -q delete "luci.themes.$opt"
-done
-uci -q commit luci
-
-# Force OpenONT dashboard over stock status overview; clear LuCI caches
-if [ -f /www/luci-static/resources/view/openont/overview.js ]; then
-	mkdir -p /www/luci-static/resources/view/status
-	cp -f /www/luci-static/resources/view/openont/overview.js \
-		/www/luci-static/resources/view/status/overview.js
-fi
-rm -f /tmp/luci-indexcache.* 2>/dev/null || true
-rm -rf /tmp/luci-modulecache/ 2>/dev/null || true
+# The web UI (openont-webui) configures uhttpd in its own uci-defaults.
 
 # Apply recommended flow offload once (software/hardware based on platform).
 if [ ! -f /etc/openont/.offload_initialized ] && [ -x /usr/sbin/openont-offload ]; then

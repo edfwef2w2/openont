@@ -48,7 +48,7 @@
 
 		// TABLE of LEDs. All leds are blue.
 		//
-		// Place (WAN->ANT) | Num | GPIO | LED name (LuCI)   | Note
+		// Place (WAN->ANT) | Num | GPIO | LED name          | Note
 		// -----------------|-----|-----------------------------------------------------------------------------------------
 		//            power | 1   |      |                   | POWER LED. Not controlled with GPIO.
 		//     hidden_led_2 | 2   | 13   | blue:hidden_led_2 | This LED does not have proper hole in shell.

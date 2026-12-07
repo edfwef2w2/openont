@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = ROOT / "package/openont/openont-stats/files/usr/share/openont/buckets.schema"
 OUT_DIR = ROOT / "package/openont/openont-stats/files/usr/share/openont"
 DPI_INC = ROOT / "package/openont/openont-dpi/src"
-JS_OUT = ROOT / "package/openont/luci-mod-openont/htdocs/luci-static/resources/openont/buckets.json"
+JS_OUT = ROOT / "package/openont/openont-webui/web/src/lib/buckets.json"
 
 
 def load_rows(path: Path):

@@ -127,10 +127,6 @@ jobs:
         run: |
           ./scripts/feeds update -a
           ./scripts/feeds install -a
-          chmod +x scripts/openont/strip-luci-wireless.sh
-          ./scripts/openont/strip-luci-wireless.sh
-          chmod +x scripts/openont/strip-luci-network.sh
-          ./scripts/openont/strip-luci-network.sh
 
       - name: Configure
         run: |
@@ -141,14 +137,10 @@ jobs:
         run: |
           set -euo pipefail
           # defconfig may drop unknown packages; fail early if selection vanished.
-          for pkg in openont-core openont-base luci-mod-openont luci-theme-openont; do
+          for pkg in openont-core openont-base openont-webui; do
             grep -E "^CONFIG_PACKAGE_${pkg}=y" .config \
               || { echo "after defconfig missing CONFIG_PACKAGE_${pkg}=y" >&2; exit 1; }
           done
-          if grep -E '^CONFIG_PACKAGE_luci-theme-bootstrap=y' .config; then
-            echo "after defconfig bootstrap theme still enabled" >&2
-            exit 1
-          fi
           echo "post-defconfig package selection ok"
 
       - name: Build
@@ -172,38 +164,20 @@ jobs:
           verify_tree() {
             local root="$1"
             echo "checking rootfs: $root"
-            check_exec "$root/usr/libexec/rpcd/openont"
             check_exec "$root/etc/init.d/openont-stats"
             check_exec "$root/usr/sbin/openont-statsd"
             check_exec "$root/usr/sbin/openont-port"
-            [ -f "$root/usr/share/rpcd/acl.d/luci-mod-openont.json" ] \
-              || { echo "missing ACL under $root" >&2; return 1; }
-            [ -f "$root/www/luci-static/resources/view/openont/network.js" ] \
-              || { echo "missing network.js under $root" >&2; return 1; }
-            [ -f "$root/www/luci-static/resources/view/openont/dhcp.js" ] \
-              || { echo "missing dhcp.js under $root" >&2; return 1; }
             check_exec "$root/usr/sbin/openont-dhcp"
-            for v in network dhcp; do
-              [ ! -f "$root/www/luci-static/resources/view/network/$v.js" ] \
-                || { echo "stock view/network/$v.js still installed under $root" >&2; return 1; }
-            done
-            [ -f "$root/www/luci-static/openont/cascade.css" ] \
-              || { echo "missing openont theme CSS under $root" >&2; return 1; }
-            [ -f "$root/usr/share/ucode/luci/template/themes/openont/header.ut" ] \
-              || { echo "missing openont theme header under $root" >&2; return 1; }
-            local ov="$root/www/luci-static/resources/view/status/overview.js"
-            [ -f "$ov" ] || { echo "missing status/overview.js under $root" >&2; return 1; }
-            grep -q 'o-overview' "$ov" \
-              || { echo "status/overview.js is not OpenONT dashboard under $root" >&2; return 1; }
-            # Stock bootstrap theme package should not be present
-            if [ -d "$root/www/luci-static/bootstrap" ]; then
-              echo "stock bootstrap theme static still in rootfs" >&2
-              return 1
-            fi
-            if [ -f "$root/www/luci-static/resources/view/network/wireless.js" ]; then
-              echo "luci wireless view still in rootfs" >&2
-              return 1
-            fi
+            [ -f "$root/usr/share/rpcd/ucode/openont.uc" ] \
+              || { echo "missing rpcd ucode plugin under $root" >&2; return 1; }
+            [ -f "$root/usr/share/rpcd/acl.d/openont-webui.json" ] \
+              || { echo "missing ACL under $root" >&2; return 1; }
+            [ -f "$root/usr/lib/openont/webui-rpc.sh" ] \
+              || { echo "missing webui-rpc.sh under $root" >&2; return 1; }
+            [ -f "$root/www/index.html" ] \
+              || { echo "missing web UI under $root" >&2; return 1; }
+            ls "$root"/www/assets/*.js >/dev/null 2>&1 \
+              || { echo "missing web UI assets under $root" >&2; return 1; }
             if find "$root/lib/modules" -type f \( \
                  -name 'iwlwifi*.ko' -o -name 'rtw88*.ko' -o -name 'rtw89*.ko' \
                  -o -name 'mt76*.ko' -o -name 'ath1*.ko' -o -name 'ath2*.ko' \
@@ -220,9 +194,10 @@ jobs:
           }
 
           found_root=""
+          marker=usr/share/rpcd/ucode/openont.uc
           # OpenWrt TARGET_DIR is usually build_dir/target-*/root-*
           while IFS= read -r d; do
-            if [ -f "$d/usr/libexec/rpcd/openont" ]; then
+            if [ -f "$d/$marker" ]; then
               found_root="$d"
               break
             fi
@@ -230,38 +205,18 @@ jobs:
 
           if [ -z "$found_root" ]; then
             while IFS= read -r d; do
-              if [ -f "$d/usr/libexec/rpcd/openont" ]; then
+              if [ -f "$d/$marker" ]; then
                 found_root="$d"
                 break
               fi
             done < <(find staging_dir bin/targets -type d \( -name 'root-*' -o -name 'rootfs' \) 2>/dev/null | sort)
           fi
 
-          if [ -n "$found_root" ]; then
-            verify_tree "$found_root"
-          else
-            # Fallback: inspect luci-mod-openont package (legacy .ipk only;
-            # current OpenWrt defaults to .apk — prefer rootfs path above).
-            ipk=$(find bin/packages bin/targets -type f -name 'luci-mod-openont*.ipk' 2>/dev/null | head -n1 || true)
-            [ -n "$ipk" ] || { echo "no rootfs with openont and no luci-mod-openont .ipk fallback" >&2; exit 1; }
-            echo "checking ipk: $ipk"
-            tmp=$(mktemp -d)
-            trap 'rm -rf "$tmp"' EXIT
-            tar -xzf "$ipk" -C "$tmp"
-            data=$(find "$tmp" -maxdepth 1 -name 'data.tar*' | head -n1)
-            [ -n "$data" ] || { echo "ipk has no data.tar*" >&2; exit 1; }
-            mkdir -p "$tmp/data"
-            case "$data" in
-              *.gz) tar -xzf "$data" -C "$tmp/data" ;;
-              *.xz) tar -xJf "$data" -C "$tmp/data" ;;
-              *.zst) tar --zstd -xf "$data" -C "$tmp/data" ;;
-              *) tar -xf "$data" -C "$tmp/data" ;;
-            esac
-            verify_tree "$tmp/data"
-          fi
+          [ -n "$found_root" ] || { echo "no rootfs with the OpenONT web UI found" >&2; exit 1; }
+          verify_tree "$found_root"
 
           # OpenWrt mainline packages as .apk (CONFIG_USE_APK); older trees use .ipk.
-          for name in openont-core luci-mod-openont luci-theme-openont; do
+          for name in openont-core openont-webui; do
             if ! find bin/packages bin/targets -type f \( \
                 -name "${name}*.ipk" -o -name "${name}*.apk" \
               \) 2>/dev/null | grep -q .; then

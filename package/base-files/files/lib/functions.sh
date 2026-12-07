@@ -388,8 +388,6 @@ default_postinst() {
 			done
 			uci commit
 		fi
-
-		rm -f /tmp/luci-indexcache.*
 	fi
 
 	if [ -f "$root/usr/lib/opkg/info/${pkgname}.postinst-pkg" ]; then

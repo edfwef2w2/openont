@@ -1,7 +1,7 @@
 # OpenONT traffic bucket contract (single source of truth)
 # Format: id|name|color
 # Packet mark: bits 16..23 hold id  (OPENONT_DPI_MARK_SHIFT=16, MASK=0x00FF0000)
-# Consumers: openont-dpi, openont-statsd, LuCI overview (via generated artifacts)
+# Consumers: openont-dpi, openont-statsd, openont-webui (via generated artifacts)
 #
 0|unknown|#7f8c8d
 1|http|#0088cc

@@ -9,7 +9,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=openont-base
 PKG_VERSION:=1.0
-PKG_RELEASE:=3
+PKG_RELEASE:=4
 
 PKG_LICENSE:=GPL-2.0-only
 
@@ -19,7 +19,7 @@ define Package/openont-base
   SECTION:=base
   CATEGORY:=Base system
   TITLE:=OpenONT product defaults
-  DEPENDS:=+openont-core +openont-stats +luci-base +luci-theme-openont +luci-mod-openont
+  DEPENDS:=+openont-core +openont-stats +openont-webui
   PKGARCH:=all
 endef
 

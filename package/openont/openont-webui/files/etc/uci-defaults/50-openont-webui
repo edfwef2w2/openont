@@ -1,0 +1,15 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Serve the OpenONT web UI from uhttpd: static files under /www plus /ubus.
+
+uci -q get uhttpd.main >/dev/null || exit 0
+
+uci -q set uhttpd.main.ubus_prefix='/ubus'
+
+# Nothing runs as CGI, Lua or ucode under uhttpd; drop any such handlers.
+uci -q delete uhttpd.main.cgi_prefix
+uci -q delete uhttpd.main.lua_prefix
+uci -q delete uhttpd.main.ucode_prefix
+
+uci -q commit uhttpd
+exit 0

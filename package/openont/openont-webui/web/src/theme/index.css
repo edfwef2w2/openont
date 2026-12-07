@@ -1,0 +1,1371 @@
+/* Base LuCI cascade + OpenONT theme tokens, followed by the unified Operate layer. */
+@import './legacy/cascade.css';
+@import './legacy/theme.css';
+
+/* ============================================================================
+   Unified OpenONT Operate Design System
+   Flat translucency ramp & brand-blue selection (aligned with sidebar).
+   ============================================================================ */
+
+:root {
+	/* Neutral tint ramp (navy tint on light surface) */
+	--o-tint-well: rgba(10, 58, 114, 0.04);
+	--o-tint-1: rgba(10, 58, 114, 0.06);
+	--o-tint-2: rgba(10, 58, 114, 0.10);
+	--o-tint-3: rgba(10, 58, 114, 0.14);
+
+	/* Selection & primary action */
+	--o-sel-bg: rgba(26, 127, 212, 0.12);
+	--o-sel-fg: #0f4f96;
+	--o-pri-bg: #1565b8;
+	--o-pri-bg-hover: #0f4f96;
+	--o-pri-bg-active: #0a3a72;
+	--o-pri-fg: #ffffff;
+	--o-add-bg: rgba(26, 127, 212, 0.10);
+	--o-add-bg-hover: rgba(26, 127, 212, 0.16);
+	--o-add-bg-active: rgba(26, 127, 212, 0.22);
+	--o-add-fg: #135ca8;
+
+	/* Danger */
+	--o-dng-bg: rgba(225, 29, 72, 0.08);
+	--o-dng-bg-hover: rgba(225, 29, 72, 0.14);
+	--o-dng-bg-active: rgba(225, 29, 72, 0.20);
+	--o-dng-fg: #be123c;
+
+	/* Unselected tab label */
+	--o-tab-fg: #4b5563;
+}
+
+:root[data-darkmode="true"],
+:root[data-theme="dark"] {
+	/* Neutral tint ramp (white tint on dark surface, matching sidebar) */
+	--o-tint-well: rgba(255, 255, 255, 0.04);
+	--o-tint-1: rgba(255, 255, 255, 0.06);
+	--o-tint-2: rgba(255, 255, 255, 0.10);
+	--o-tint-3: rgba(255, 255, 255, 0.14);
+
+	/* Selection & primary action */
+	--o-sel-bg: rgba(26, 127, 212, 0.35);
+	--o-sel-fg: #ffffff;
+	--o-pri-bg: #1565b8;
+	--o-pri-bg-hover: #1870c7;
+	--o-pri-bg-active: #0f4f96;
+	--o-pri-fg: #ffffff;
+	--o-add-bg: rgba(77, 163, 239, 0.16);
+	--o-add-bg-hover: rgba(77, 163, 239, 0.24);
+	--o-add-bg-active: rgba(77, 163, 239, 0.32);
+	--o-add-fg: #93c5fd;
+
+	/* Danger */
+	--o-dng-bg: rgba(251, 113, 133, 0.12);
+	--o-dng-bg-hover: rgba(251, 113, 133, 0.20);
+	--o-dng-bg-active: rgba(251, 113, 133, 0.28);
+	--o-dng-fg: #fda4af;
+
+	/* Unselected tab label */
+	--o-tab-fg: #a1a8b5;
+}
+
+/* 1. Browser surfaces & missing sidebar icons */
+::selection {
+	background: var(--o-sel-bg);
+	color: var(--bw-gray-900);
+}
+
+html {
+	scrollbar-width: thin;
+	scrollbar-color: var(--bw-gray-300) transparent;
+}
+
+input,
+textarea {
+	caret-color: var(--bw-blue-500);
+}
+
+/* 2. Disable hover jump transforms & entrance animations */
+#maincontent,
+.o-card,
+.o-table tbody tr,
+.o-page > .o-card-title,
+.o-badge-ok,
+.o-btn-primary,
+footer {
+	animation: none !important;
+}
+
+.o-card:hover,
+.btn:hover,
+.cbi-button:hover,
+.o-btn:hover {
+	transform: none !important;
+}
+
+/* 3. Page & section container geometry */
+#maincontent.container,
+#maincontent {
+	padding: 28px 36px 44px;
+}
+
+#view > .cbi-map,
+#view > .o-page,
+#view > .oi-page,
+#view > div:not(.o-overview) {
+	max-width: 960px;
+}
+
+#tabmenu {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	max-width: 960px;
+	margin-bottom: 20px;
+}
+
+#tabmenu .tabs,
+.cbi-tabmenu,
+.oi-tabs {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	max-width: 100%;
+	margin: 0;
+	padding: 4px;
+	list-style: none;
+	background: var(--o-tint-well);
+	border: 0;
+	border-radius: var(--radius-md);
+	box-shadow: none;
+}
+
+.cbi-tabmenu {
+	margin-bottom: 22px;
+}
+
+#tabmenu .tabs + .tabs {
+	background: transparent;
+	padding: 0;
+	margin-top: 6px;
+}
+
+#tabmenu .tabs > li,
+#tabmenu .tabs > li:not(.active),
+#tabmenu .tabs > li:not(.active):hover,
+.cbi-tabmenu > li,
+.cbi-tabmenu > li.cbi-tab-disabled,
+.cbi-tabmenu > li.cbi-tab-disabled:hover {
+	position: relative;
+	display: flex;
+	align-items: center;
+	height: auto;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+
+#tabmenu .tabs > li > a,
+:root .cbi-tabmenu > li > a,
+.oi-tab {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: auto;
+	min-width: 0;
+	margin: 0;
+	padding: 7px 14px;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.3;
+	color: var(--o-tab-fg);
+	background: transparent;
+	border: 0;
+	border-radius: var(--radius-sm);
+	box-shadow: none;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background var(--dur-fast) var(--ease-out),
+		border-color var(--dur-fast) var(--ease-out);
+}
+
+#tabmenu .tabs > li > a:hover,
+:root .cbi-tabmenu > li > a:hover,
+.oi-tab:hover {
+	background: var(--o-tint-2);
+	color: var(--bw-gray-900);
+	box-shadow: none;
+	text-decoration: none;
+}
+
+#tabmenu .tabs > li > a:active,
+:root .cbi-tabmenu > li > a:active,
+.oi-tab:active {
+	background: var(--o-tint-3);
+	box-shadow: none;
+}
+
+#tabmenu .tabs > li > a:focus,
+:root .cbi-tabmenu > li > a:focus,
+.oi-tab:focus {
+	box-shadow: none;
+}
+
+#tabmenu .tabs > li > a:focus-visible,
+:root .cbi-tabmenu > li > a:focus-visible,
+.oi-tab:focus-visible {
+	outline: 2px solid var(--bw-blue-400);
+	outline-offset: 1px;
+	text-decoration: none;
+}
+
+#tabmenu .tabs > li.active > a,
+#tabmenu .tabs > li.active > a:hover,
+#tabmenu .tabs > li.active > a:active,
+:root .cbi-tabmenu > li.cbi-tab > a,
+:root .cbi-tabmenu > li.cbi-tab > a:hover,
+:root .cbi-tabmenu > li.cbi-tab > a:active,
+:root .oi-tabs > .oi-tab[aria-selected="true"],
+:root .oi-tabs > .oi-tab[aria-selected="true"]:hover,
+:root .oi-tabs > .oi-tab[aria-selected="true"]:active {
+	background: var(--o-sel-bg);
+	color: var(--o-sel-fg);
+	font-weight: 600;
+	border: 0;
+	box-shadow: none;
+}
+
+.oi-tab .oi-tab-type {
+	color: inherit;
+	opacity: 0.7;
+}
+
+.oi-tab[aria-selected="true"] .oi-tab-type {
+	opacity: 0.85;
+}
+
+#tabmenu .tabs > li.active,
+.cbi-tabmenu > li.cbi-tab {
+	border-bottom: 0;
+	margin-bottom: 0;
+}
+
+@keyframes o-panel-in {
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.cbi-section-node-tabbed > [data-tab-active="true"],
+.oi-panel:not([hidden]) {
+	transition: none;
+	animation: o-panel-in var(--dur-panel, 0.4s) var(--ease-out) both;
+}
+
+/* 4. Typography hierarchy */
+.cbi-map > h2,
+#view > h2,
+.oi-title,
+.o-page-title {
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: -0.015em;
+	color: var(--bw-gray-900);
+}
+
+.cbi-map > h2:last-child,
+.oi-title {
+	margin-bottom: 20px;
+}
+
+.cbi-map-descr,
+.o-page-descr {
+	margin: 0 0 22px;
+	font-size: 13px;
+	line-height: 1.55;
+	color: var(--bw-gray-500);
+	max-width: 72ch;
+}
+
+.cbi-section,
+.oi-section {
+	margin: 0 0 28px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.cbi-section + .cbi-section,
+.oi-section + .oi-section,
+.o-crud-block + .o-crud-block {
+	margin-top: 28px;
+	padding-top: 24px;
+	border-top: 1px solid var(--bw-gray-200);
+}
+
+/* Subordinate subsequent CrudTable blocks on multi-table pages */
+.o-crud-block + .o-crud-block .o-crud-head h2 {
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--bw-gray-900);
+}
+
+.cbi-section > h3,
+.oi-h,
+.o-section-title,
+.o-crud-subtitle {
+	margin: 0 0 12px;
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--bw-gray-900);
+}
+
+.cbi-section-descr {
+	margin: -6px 0 14px;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: var(--bw-gray-500);
+}
+
+/* 5. CrudTable unified header & inline edit box */
+.o-crud-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px 20px;
+	margin-bottom: 14px;
+}
+
+.o-crud-head-text {
+	flex: 1 1 280px;
+	min-width: 0;
+}
+
+.o-crud-head-text h2,
+.o-crud-head-text h3 {
+	margin: 0 0 4px;
+}
+
+.o-crud-head-text .cbi-map-descr {
+	margin: 4px 0 0;
+}
+
+.o-crud-toolbar {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 !important;
+}
+
+.o-toolbar-select {
+	width: auto !important;
+	min-width: 96px;
+	max-width: 140px !important;
+}
+
+.o-toolbar-search {
+	width: 180px !important;
+	max-width: 220px !important;
+}
+
+.o-crud-section {
+	margin-bottom: 0;
+}
+
+.o-crud-edit {
+	margin-top: 16px !important;
+	padding: 18px 20px !important;
+	background: var(--o-tint-well) !important;
+	border: 0 !important;
+	border-radius: var(--radius-md);
+}
+
+.o-crud-edit > h3 {
+	margin: 0 0 14px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--bw-gray-900);
+}
+
+/* 6. Unified Left-Aligned Grid Form Layout */
+.cbi-value,
+.oi-field,
+.o-form-row {
+	display: grid !important;
+	grid-template-columns: 148px minmax(0, 1fr);
+	align-items: start;
+	gap: 6px 16px;
+	margin: 0 0 14px !important;
+	padding: 0 !important;
+	border: 0 !important;
+}
+
+.cbi-value::after {
+	display: none !important;
+}
+
+.cbi-value-title,
+.oi-field > label,
+.o-form-row > label {
+	float: none !important;
+	width: auto !important;
+	text-align: left !important;
+	padding: 7px 0 0 !important;
+	margin: 0 !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 1.4 !important;
+	color: var(--bw-gray-700) !important;
+}
+
+.cbi-value-field,
+.oi-control {
+	float: none !important;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	text-align: left !important;
+	min-width: 0;
+}
+
+.cbi-value-description,
+.o-form-row > .o-muted,
+.o-hint {
+	grid-column: 2;
+	margin: 5px 0 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	font-family: inherit !important;
+	font-size: 12px !important;
+	line-height: 1.45 !important;
+	color: var(--bw-gray-500) !important;
+}
+
+.cbi-value-field > .cbi-value-description {
+	margin-top: 5px !important;
+}
+
+/* 7. Form inputs, selects, checkboxes & dynamic lists */
+input[type="text"],
+input[type="number"],
+input[type="password"],
+select,
+.cbi-input-text,
+.cbi-input-password,
+.cbi-input-select,
+.o-input {
+	height: 34px;
+	width: 100%;
+	max-width: 340px;
+	padding: 0 10px;
+	box-sizing: border-box;
+	font-family: inherit;
+	font-size: 13px;
+	color: var(--bw-gray-900);
+	background: var(--bw-white);
+	border: 1px solid var(--bw-gray-200);
+	border-radius: var(--radius-sm);
+	box-shadow: none;
+	transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+textarea {
+	width: 100%;
+	max-width: 480px;
+	padding: 8px 10px;
+	box-sizing: border-box;
+	font-family: var(--font-mono);
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: var(--bw-gray-900);
+	background: var(--bw-white);
+	border: 1px solid var(--bw-gray-200);
+	border-radius: var(--radius-sm);
+	box-shadow: none;
+	transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus,
+.cbi-input-text:focus,
+.cbi-input-password:focus,
+.cbi-input-select:focus,
+.o-input:focus {
+	border-color: var(--bw-blue-500) !important;
+	box-shadow: none !important;
+	outline: none;
+}
+
+input[disabled],
+select[disabled],
+textarea[disabled],
+input[readonly] {
+	background: var(--bw-gray-50);
+	color: var(--bw-gray-500);
+}
+
+.cbi-checkbox {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 34px;
+}
+
+.cbi-value-field > input[type="checkbox"],
+.o-form-row > input[type="checkbox"] {
+	margin: 9px 0 0;
+	width: 16px;
+	height: 16px;
+	accent-color: var(--bw-blue-600);
+}
+
+.cbi-checkbox > input[type="checkbox"] {
+	margin: 0;
+	width: 16px;
+	height: 16px;
+	accent-color: var(--bw-blue-600);
+}
+
+.control-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	max-width: 340px;
+}
+
+.control-group > input {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.cbi-dynlist {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	max-width: 340px;
+}
+
+.cbi-dynlist > .item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 32px;
+	padding: 0 10px;
+	margin: 0 !important;
+	background: var(--bw-gray-50);
+	border: 1px solid var(--bw-gray-200);
+	border-radius: var(--radius-sm);
+	box-shadow: none;
+	font-family: var(--font-mono);
+	font-size: 12.5px;
+	color: var(--bw-gray-700);
+	cursor: pointer;
+}
+
+.cbi-dynlist > .item:focus {
+	border-color: var(--bw-blue-500) !important;
+	box-shadow: none;
+}
+
+.cbi-dynlist > .item::after {
+	content: "×";
+	font-size: 15px;
+	color: var(--bw-gray-500);
+	margin-left: 8px;
+}
+
+.cbi-dynlist > .item:hover {
+	border-color: var(--bw-danger);
+	color: var(--bw-danger);
+}
+
+.cbi-dynlist > .item:hover::after {
+	color: var(--bw-danger);
+}
+
+/* 8. Unified Buttons & Action Bars — Flat translucency ramp */
+.btn,
+.cbi-button,
+.o-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 34px;
+	padding: 0 14px;
+	margin: 0;
+	box-sizing: border-box;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	color: var(--bw-gray-900) !important;
+	background: var(--o-tint-1) !important;
+	border: 1px solid transparent !important;
+	border-radius: var(--radius-sm);
+	box-shadow: none !important;
+	cursor: pointer;
+	white-space: nowrap;
+	text-decoration: none;
+	transition:
+		background var(--dur-fast) var(--ease-out),
+		border-color var(--dur-fast) var(--ease-out);
+}
+
+.btn.spinning::before,
+.cbi-button.spinning::before,
+.o-btn.spinning::before {
+	z-index: 1;
+}
+
+.btn:hover:not(:disabled),
+.cbi-button:hover:not(:disabled),
+.o-btn:hover:not(:disabled) {
+	background: var(--o-tint-2) !important;
+	border-color: transparent !important;
+	color: var(--bw-gray-900) !important;
+	box-shadow: none !important;
+}
+
+.btn:active:not(:disabled),
+.cbi-button:active:not(:disabled),
+.o-btn:active:not(:disabled) {
+	background: var(--o-tint-3) !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+	transform: none;
+}
+
+.btn:focus,
+.cbi-button:focus,
+.o-btn:focus {
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+.btn:focus-visible,
+.cbi-button:focus-visible,
+.o-btn:focus-visible {
+	outline: 2px solid var(--bw-blue-400);
+	outline-offset: 1px;
+}
+
+.btn:disabled,
+.cbi-button:disabled,
+.o-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	box-shadow: none !important;
+}
+
+/* Primary action button — solid brand blue */
+.btn.primary,
+.cbi-button-apply,
+.cbi-button-save,
+.cbi-button-action,
+.o-btn-primary {
+	background: var(--o-pri-bg) !important;
+	border-color: transparent !important;
+	color: var(--o-pri-fg) !important;
+	font-weight: 600;
+	box-shadow: none !important;
+}
+
+/* Left check icon (preserve .spinning::before spinner when busy) */
+.btn.primary:not(.spinning)::before,
+.cbi-button-apply:not(.spinning)::before,
+.cbi-button-save:not(.spinning)::before,
+.cbi-button-action:not(.spinning)::before,
+.o-btn-primary:not(.spinning)::before {
+	--o-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 12 9 17 20 6'/%3E%3C/svg%3E");
+	content: "";
+	display: inline-block;
+	flex-shrink: 0;
+	width: 14px;
+	height: 14px;
+	background: currentColor;
+	-webkit-mask: var(--o-icon) center / contain no-repeat;
+	mask: var(--o-icon) center / contain no-repeat;
+}
+
+.btn.primary:hover:not(:disabled),
+.cbi-button-apply:hover:not(:disabled),
+.cbi-button-save:hover:not(:disabled),
+.cbi-button-action:hover:not(:disabled),
+.o-btn-primary:hover:not(:disabled) {
+	background: var(--o-pri-bg-hover) !important;
+	border-color: transparent !important;
+	color: var(--o-pri-fg) !important;
+	box-shadow: none !important;
+	transform: none;
+}
+
+.btn.primary:active:not(:disabled),
+.cbi-button-apply:active:not(:disabled),
+.cbi-button-save:active:not(:disabled),
+.cbi-button-action:active:not(:disabled),
+.o-btn-primary:active:not(:disabled) {
+	background: var(--o-pri-bg-active) !important;
+	border-color: transparent !important;
+	color: var(--o-pri-fg) !important;
+	box-shadow: none !important;
+	transform: none;
+}
+
+/* Warning-bar button — flat warn tint with lock icon */
+.alert-message .btn:not(.spinning)::before,
+.alert-message .cbi-button:not(.spinning)::before {
+	--o-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 1 1 8 0v4'/%3E%3C/svg%3E");
+	content: "";
+	display: inline-block;
+	flex-shrink: 0;
+	width: 13px;
+	height: 13px;
+	background: currentColor;
+	-webkit-mask: var(--o-icon) center / contain no-repeat;
+	mask: var(--o-icon) center / contain no-repeat;
+}
+
+.alert-message :is(.btn, .cbi-button) {
+	background: rgba(217, 119, 6, 0.10) !important;
+	border-color: rgba(217, 119, 6, 0.28) !important;
+	color: #92400e !important;
+	box-shadow: none !important;
+}
+
+.alert-message :is(.btn, .cbi-button):hover:not(:disabled) {
+	background: rgba(217, 119, 6, 0.16) !important;
+	border-color: rgba(217, 119, 6, 0.42) !important;
+	color: #78350f !important;
+}
+
+.alert-message :is(.btn, .cbi-button):active:not(:disabled) {
+	background: rgba(217, 119, 6, 0.22) !important;
+	border-color: rgba(217, 119, 6, 0.42) !important;
+}
+
+.alert-message :is(.btn, .cbi-button):focus {
+	border-color: rgba(217, 119, 6, 0.28) !important;
+}
+
+:is(:root[data-darkmode="true"], :root[data-theme="dark"]) .alert-message :is(.btn, .cbi-button) {
+	background: rgba(251, 191, 36, 0.12) !important;
+	border-color: rgba(251, 191, 36, 0.32) !important;
+	color: #fde68a !important;
+}
+
+:is(:root[data-darkmode="true"], :root[data-theme="dark"]) .alert-message :is(.btn, .cbi-button):hover:not(:disabled) {
+	background: rgba(251, 191, 36, 0.20) !important;
+	border-color: rgba(251, 191, 36, 0.45) !important;
+	color: #fef3c7 !important;
+}
+
+:is(:root[data-darkmode="true"], :root[data-theme="dark"]) .alert-message :is(.btn, .cbi-button):active:not(:disabled) {
+	background: rgba(251, 191, 36, 0.28) !important;
+	border-color: rgba(251, 191, 36, 0.45) !important;
+}
+
+/* Theme toggle: icon-only on narrow / top-bar layout */
+html.is-layout-narrow .bw-theme-toggle {
+	justify-content: center;
+	gap: 0;
+	padding: 10px;
+}
+
+html.is-layout-narrow .bw-theme-toggle-text {
+	display: none;
+}
+
+/* Add / secondary accent button — flat blue tint */
+.cbi-button-add,
+.cbi-button-fieldadd,
+.cbi-button-positive {
+	background: var(--o-add-bg) !important;
+	border-color: transparent !important;
+	color: var(--o-add-fg) !important;
+	font-weight: 500;
+	box-shadow: none !important;
+}
+
+.cbi-button-add:hover:not(:disabled),
+.cbi-button-fieldadd:hover:not(:disabled),
+.cbi-button-positive:hover:not(:disabled) {
+	background: var(--o-add-bg-hover) !important;
+	border-color: transparent !important;
+	color: var(--o-add-fg) !important;
+	box-shadow: none !important;
+}
+
+.cbi-button-add:active:not(:disabled),
+.cbi-button-fieldadd:active:not(:disabled),
+.cbi-button-positive:active:not(:disabled) {
+	background: var(--o-add-bg-active) !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+/* Reset is a neutral secondary action, NOT destructive red */
+.cbi-button-reset,
+.cbi-page-actions .cbi-button-reset {
+	background: var(--o-tint-1) !important;
+	border-color: transparent !important;
+	color: var(--bw-gray-900) !important;
+	box-shadow: none !important;
+}
+
+.cbi-button-reset:hover:not(:disabled),
+.cbi-page-actions .cbi-button-reset:hover:not(:disabled) {
+	background: var(--o-tint-2) !important;
+	border-color: transparent !important;
+	color: var(--bw-gray-900) !important;
+	box-shadow: none !important;
+}
+
+.cbi-button-reset:active:not(:disabled),
+.cbi-page-actions .cbi-button-reset:active:not(:disabled) {
+	background: var(--o-tint-3) !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+/* Destructive button — flat rose tint */
+.cbi-button-negative,
+.cbi-button-remove,
+.cbi-section-remove .cbi-button,
+.btn.danger {
+	background: var(--o-dng-bg) !important;
+	border-color: transparent !important;
+	color: var(--o-dng-fg) !important;
+	box-shadow: none !important;
+}
+
+.cbi-button-negative:hover:not(:disabled),
+.cbi-button-remove:hover:not(:disabled),
+.cbi-section-remove .cbi-button:hover:not(:disabled),
+.btn.danger:hover:not(:disabled) {
+	background: var(--o-dng-bg-hover) !important;
+	border-color: transparent !important;
+	color: var(--o-dng-fg) !important;
+	box-shadow: none !important;
+}
+
+.cbi-button-negative:active:not(:disabled),
+.cbi-button-remove:active:not(:disabled),
+.cbi-section-remove .cbi-button:active:not(:disabled),
+.btn.danger:active:not(:disabled) {
+	background: var(--o-dng-bg-active) !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+.cbi-button-negative:focus-visible,
+.cbi-button-remove:focus-visible,
+.cbi-section-remove .cbi-button:focus-visible,
+.btn.danger:focus-visible {
+	outline-color: var(--bw-danger);
+}
+
+/* Action bars aligned with form inputs */
+.cbi-page-actions,
+.actions,
+.o-form-actions,
+.oi-foot {
+	display: flex !important;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-start !important;
+	gap: 8px;
+	margin: 18px 0 0 !important;
+	padding: 4px 0 0 164px !important;
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	text-align: left !important;
+}
+
+.cbi-page-actions > .btn,
+.cbi-page-actions > .cbi-button {
+	margin: 0 !important;
+}
+
+.cbi-value-field > .cbi-button,
+.cbi-value-field > .btn,
+.cbi-value-field > button {
+	margin-top: 0;
+}
+
+/* 9. Unified Hairline Tables & Row Action Buttons */
+.table,
+.cbi-section-table,
+.o-table,
+.oi-table {
+	width: 100%;
+	border-collapse: collapse !important;
+	border-spacing: 0 !important;
+	font-size: 13px;
+	background: transparent;
+}
+
+.table .th,
+.table th,
+.o-table thead th,
+.oi-table th {
+	padding: 8px 16px 8px 0 !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	color: var(--bw-gray-500) !important;
+	background: transparent !important;
+	border: 0 !important;
+	border-bottom: 1px solid var(--bw-gray-200) !important;
+	text-align: left;
+	white-space: nowrap;
+}
+
+.table .td,
+.table td,
+.o-table tbody td,
+.oi-table td {
+	padding: 10px 16px 10px 0 !important;
+	color: var(--bw-gray-700);
+	background: transparent;
+	border: 0 !important;
+	border-bottom: 1px solid var(--bw-gray-100) !important;
+	vertical-align: middle;
+}
+
+.tr.table-titles,
+.tr.cbi-section-table-titles,
+.cbi-rowstyle-2:not(:hover) {
+	background: transparent !important;
+}
+
+.table tbody tr,
+.cbi-section-table tbody tr,
+.o-table tbody tr,
+.oi-table tbody tr,
+.table .tr:not(.table-titles):not(.cbi-section-table-titles):not(.placeholder),
+.cbi-section-table .tr:not(.table-titles):not(.cbi-section-table-titles):not(.placeholder) .td {
+	transition: background var(--dur-fast) var(--ease-out);
+}
+
+.table tbody tr:hover,
+.cbi-section-table tbody tr:hover,
+.o-table tbody tr:hover,
+.oi-table tbody tr:hover,
+.table .tr:not(.table-titles):not(.cbi-section-table-titles):not(.placeholder):hover,
+.cbi-section-table .tr:not(.table-titles):not(.cbi-section-table-titles):not(.placeholder):hover .td {
+	background: var(--o-tint-1);
+}
+
+.table .th:last-child,
+.table .td:last-child,
+.o-table thead th:last-child,
+.o-table tbody td:last-child,
+.oi-table th:last-child,
+.oi-table td:last-child {
+	padding-right: 0 !important;
+}
+
+.o-crud-th-act,
+.o-crud-td-act {
+	text-align: right !important;
+	white-space: nowrap;
+}
+
+.o-crud-row-acts {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+}
+
+.o-act-btn {
+	padding: 4px 10px;
+	border: 0;
+	border-radius: var(--radius-sm);
+	background: transparent;
+	box-shadow: none;
+	font: inherit;
+	font-size: 12.5px;
+	font-weight: 500;
+	color: var(--o-add-fg);
+	cursor: pointer;
+	transition: background var(--dur-fast) var(--ease-out);
+}
+
+.o-act-btn:hover {
+	background: var(--o-tint-2);
+	box-shadow: none;
+	text-decoration: none;
+}
+
+.o-act-btn:active {
+	background: var(--o-tint-3);
+	box-shadow: none;
+	transform: none;
+}
+
+.o-act-btn:focus {
+	box-shadow: none;
+}
+
+.o-act-btn:focus-visible {
+	outline: 2px solid var(--bw-blue-400);
+	outline-offset: 1px;
+}
+
+.o-act-btn-danger {
+	color: var(--o-dng-fg);
+}
+
+.o-act-btn-danger:hover {
+	color: var(--o-dng-fg);
+	background: var(--o-dng-bg);
+	box-shadow: none;
+	text-decoration: none;
+}
+
+.o-act-btn-danger:active {
+	background: var(--o-dng-bg-active);
+	box-shadow: none;
+}
+
+.o-act-btn-danger:focus-visible {
+	outline-color: var(--bw-danger);
+}
+
+.cbi-empty,
+.tr.placeholder .td {
+	padding: 18px 0 !important;
+	color: var(--bw-gray-500) !important;
+	font-style: normal !important;
+}
+
+/* 10. High-Craft Reusable Layout Patterns (Status Grids, Action Rows, Log Viewer) */
+.o-kv-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 12px;
+	margin-bottom: 24px;
+}
+
+.o-kv-item {
+	padding: 12px 14px;
+	background: var(--o-tint-well);
+	border: 0;
+	border-radius: var(--radius-md);
+}
+
+.o-kv-label {
+	font-size: 12px;
+	color: var(--bw-gray-500);
+	margin-bottom: 4px;
+}
+
+.o-kv-val {
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--bw-gray-900);
+	font-variant-numeric: tabular-nums;
+	display: flex;
+	align-items: center;
+	gap: 7px;
+}
+
+.o-kv-sub {
+	font-size: 11.5px;
+	color: var(--bw-gray-500);
+	margin-top: 3px;
+}
+
+.o-section-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 10px 16px;
+	margin-bottom: 14px;
+}
+
+.o-section-bar h2,
+.o-section-bar h3 {
+	margin: 0;
+}
+
+.o-action-list {
+	display: flex;
+	flex-direction: column;
+	border-top: 1px solid var(--bw-gray-200);
+}
+
+.o-action-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px 24px;
+	padding: 16px 0;
+	border-bottom: 1px solid var(--bw-gray-200);
+}
+
+.o-action-info {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+.o-action-title {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--bw-gray-900);
+	margin: 0 0 4px;
+}
+
+.o-action-desc {
+	font-size: 12.5px;
+	color: var(--bw-gray-500);
+	line-height: 1.5;
+	margin: 0;
+}
+
+.o-action-btns {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* Log viewer */
+.o-log-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 10px 16px;
+	margin-bottom: 12px;
+}
+
+.o-log-box {
+	max-height: calc(100vh - 230px);
+	min-height: 360px;
+	overflow: auto;
+	padding: 12px 14px;
+	background: var(--o-tint-well);
+	border: 0;
+	border-radius: var(--radius-md);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	line-height: 1.6;
+	color: var(--bw-gray-700);
+	white-space: pre;
+	tab-size: 4;
+}
+
+/* Status pill / dot */
+.o-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12.5px;
+	font-weight: 500;
+}
+
+.oi-dot,
+.o-dot {
+	display: inline-block;
+	flex: none;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--bw-gray-300);
+}
+.oi-dot-ok,
+.o-dot-ok {
+	background: var(--bw-success);
+}
+.oi-dot-warn,
+.o-dot-warn {
+	background: var(--bw-warn);
+}
+.oi-dot-err,
+.o-dot-err {
+	background: var(--bw-danger);
+}
+.o-dot-info {
+	background: var(--bw-blue-500);
+}
+
+.cbi-map > h2 + .o-action-list {
+	margin-top: 18px;
+}
+
+.o-log-toolbar .btn {
+	height: 32px;
+	padding: 0 11px;
+	font-size: 12.5px;
+}
+
+.alert-message.danger,
+.alert-message.error {
+	background: var(--bw-danger-bg);
+	border: 1px solid rgba(225, 29, 72, 0.3);
+	color: var(--bw-danger);
+	box-shadow: none;
+}
+
+.alert-message.info,
+.alert-message.notice {
+	background: var(--bw-info-bg);
+	border: 1px solid rgba(26, 127, 212, 0.28);
+	color: var(--bw-blue-700);
+	box-shadow: none;
+}
+
+.alert-message.success {
+	background: var(--bw-success-bg);
+	border: 1px solid rgba(13, 159, 110, 0.28);
+	color: var(--bw-success);
+	box-shadow: none;
+}
+
+/* 11. Overview Operate Card & Surface Refinements */
+.o-overview .o-card {
+	border-radius: var(--radius-md);
+	box-shadow: none;
+	padding: 16px 18px;
+}
+
+.o-overview .o-card:not(.o-profile) {
+	border: 1px solid var(--bw-gray-200);
+}
+
+.o-overview .o-stat-grid .num,
+.o-overview .o-if-summary .num {
+	font-size: 22px;
+	font-weight: 600;
+	color: var(--bw-gray-900);
+}
+
+.o-if-list li,
+.o-if-list li.up,
+.o-if-list li.down,
+.o-overview .o-if-list li.up,
+.o-overview .o-if-list li.down {
+	background: var(--o-tint-well);
+	border: 0;
+}
+
+.o-chart-box,
+#maincontent .o-chart-box {
+	background: var(--o-tint-well);
+	border: 0;
+	border-radius: var(--radius-md);
+}
+
+/* Dark mode overrides for unified components */
+:root[data-darkmode="true"] .o-overview .o-stat-grid .num,
+:root[data-theme="dark"] .o-overview .o-stat-grid .num,
+:root[data-darkmode="true"] .o-overview .o-if-summary .num,
+:root[data-theme="dark"] .o-overview .o-if-summary .num {
+	color: var(--bw-gray-900) !important;
+}
+
+:root[data-darkmode="true"] .o-popover,
+:root[data-theme="dark"] .o-popover {
+	background: var(--bw-white);
+	border-color: var(--bw-gray-200);
+	color: var(--bw-gray-900);
+}
+
+:root[data-darkmode="true"] .o-alert,
+:root[data-theme="dark"] .o-alert {
+	color: var(--bw-blue-300);
+	border-color: rgba(77, 163, 239, 0.3);
+}
+
+@media (max-width: 640px) {
+	.cbi-value,
+	.oi-field,
+	.o-form-row {
+		grid-template-columns: 1fr;
+	}
+	.cbi-value-description,
+	.o-form-row > .o-muted,
+	.o-hint {
+		grid-column: 1;
+	}
+	.cbi-page-actions,
+	.actions,
+	.o-form-actions,
+	.oi-foot {
+		padding-left: 0 !important;
+	}
+	.o-log-toolbar .o-toolbar-search {
+		width: 100% !important;
+		max-width: none !important;
+	}
+}
+
+html.is-layout-narrow .cbi-value,
+html.is-layout-narrow .oi-field,
+html.is-layout-narrow .o-form-row {
+	grid-template-columns: 1fr;
+}
+
+html.is-layout-narrow .cbi-page-actions,
+html.is-layout-narrow .actions,
+html.is-layout-narrow .o-form-actions,
+html.is-layout-narrow .oi-foot {
+	padding-left: 0 !important;
+}
+
+html.is-layout-narrow .cbi-section,
+html.is-layout-narrow .oi-ports,
+html.is-layout-narrow .oi-section {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+html.is-layout-narrow .cbi-value-description,
+html.is-layout-narrow .o-form-row > .o-muted,
+html.is-layout-narrow .o-hint {
+	grid-column: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cbi-section-node-tabbed > [data-tab-active="true"],
+	.oi-panel:not([hidden]) {
+		animation: none !important;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+	}
+}

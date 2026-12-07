@@ -41,28 +41,14 @@ jobs:
             package/openont/openont-core/files/usr/sbin/openont-ipgroup
             package/openont/openont-core/files/usr/sbin/openont-offload
             package/openont/openont-core/files/usr/sbin/openont-pppoe
-            package/openont/luci-mod-openont/Makefile
-            package/openont/luci-mod-openont/root/usr/libexec/rpcd/openont
-            package/openont/luci-mod-openont/root/usr/share/rpcd/acl.d/luci-mod-openont.json
-            package/openont/luci-mod-openont/root/usr/share/luci/menu.d/zzz-luci-mod-openont.json
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/overview.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/network.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/dhcp.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/portmap.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/dmz.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/ipgroup.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/offload.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/openont/rpc-helper.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/openont/crud-table.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/openont/chart-common.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/openont/chart-pie.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/openont/chart-rate.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/openont/chart-hover.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/openont/dash-layout.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/openont/buckets.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/dpi.js
-            package/openont/luci-mod-openont/po/zh_Hans/openont.po
-            package/openont/luci-mod-openont/po/templates/openont.pot
+            package/openont/openont-webui/Makefile
+            package/openont/openont-webui/files/usr/share/rpcd/ucode/openont.uc
+            package/openont/openont-webui/files/usr/share/rpcd/acl.d/openont-webui.json
+            package/openont/openont-webui/files/usr/lib/openont/webui-rpc.sh
+            package/openont/openont-webui/files/etc/uci-defaults/50-openont-webui
+            package/openont/openont-webui/files/www/index.html
+            package/openont/openont-webui/web/package.json
+            package/openont/openont-webui/web/package-lock.json
             package/openont/openont-dpi/Makefile
             package/openont/openont-dpi/src/openont-dpi.c
             package/openont/openont-dpi/src/classify.c
@@ -80,11 +66,6 @@ jobs:
             package/openont/openont-dns/files/usr/sbin/openont-dns
             package/openont/openont-dns/files/etc/init.d/openont-dns
             package/openont/openont-dns/files/etc/config/openont-dns
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/dns-general.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/dns-upstreams.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/dns-filter.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/dns-accel.js
-            package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/dns-log.js
             package/openont/openont-stats/Makefile
             package/openont/openont-stats/files/usr/sbin/openont-statsd
             package/openont/openont-stats/files/usr/sbin/openont-classify
@@ -95,16 +76,10 @@ jobs:
             package/openont/openont-stats/files/usr/share/openont/buckets.sh
             package/openont/openont-stats/files/usr/share/openont/buckets.json
             package/openont/openont-stats/files/usr/share/openont/app-class.conf
-            package/openont/luci-theme-openont/htdocs/luci-static/openont/cascade.css
-            package/openont/luci-theme-openont/htdocs/luci-static/openont/theme-blue-sidebar.css
-            package/openont/luci-theme-openont/htdocs/luci-static/openont/script.js
-            package/openont/luci-theme-openont/htdocs/luci-static/resources/menu-openont.js
             configs/openont.common.config
             configs/openont-x86_64.config
             configs/openont-armsr_armv8.config
             scripts/openont/apply-config.sh
-            scripts/openont/strip-luci-wireless.sh
-            scripts/openont/strip-luci-network.sh
             scripts/openont/gen-buckets.py
             target/linux/generic/hack-6.18/652-net-omit-in-tree-wlan-and-mac80211.patch
             target/linux/generic/hack-6.12/652-net-omit-in-tree-wlan-and-mac80211.patch
@@ -112,50 +87,17 @@ jobs:
           for f in "${files[@]}"; do
             test -f "$f" || { echo "missing: $f" >&2; exit 1; }
           done
-          # Classify lives in openont-stats (not luci-mod legacy paths)
-          test ! -f package/openont/luci-mod-openont/root/usr/sbin/openont-appclass \
-            || { echo "openont-appclass must not exist (use openont-classify in openont-stats)" >&2; exit 1; }
-          test ! -f package/openont/luci-mod-openont/root/usr/share/openont/app-class.conf \
-            || { echo "app-class.conf must live under openont-stats package" >&2; exit 1; }
-          test -f package/openont/openont-stats/files/usr/share/openont/app-class.conf \
-            || { echo "openont-stats app-class.conf required" >&2; exit 1; }
-          test -f package/openont/openont-stats/files/usr/sbin/openont-classify \
-            || { echo "openont-classify required" >&2; exit 1; }
-          # stats daemon must not live in luci-mod
-          test ! -f package/openont/luci-mod-openont/root/usr/sbin/openont-statsd \
-            || { echo "openont-statsd must live in openont-stats package" >&2; exit 1; }
-          test ! -f package/openont/luci-mod-openont/root/etc/init.d/openont-stats \
-            || { echo "openont-stats init must live in openont-stats package" >&2; exit 1; }
+          test ! -f package/openont/openont-stats/files/usr/sbin/openont-appclass \
+            || { echo "openont-appclass must not exist (use openont-classify)" >&2; exit 1; }
           test ! -d package/openont/openont-port \
             || { echo "empty openont-port meta package must be removed" >&2; exit 1; }
           test ! -d samples || { echo "samples/ must not exist" >&2; exit 1; }
-          # Stock overview source must not live in-tree (installed by Makefile overwrite only)
-          test ! -f package/openont/luci-mod-openont/htdocs/luci-static/resources/view/status/overview.js \
-            || { echo "status/overview.js must not be a source file; use openont/overview.js only" >&2; exit 1; }
-          test ! -f package/openont/luci-mod-openont/root/usr/share/luci/menu.d/luci-mod-openont.json \
-            || { echo "use zzz-luci-mod-openont.json so menu wins over luci-mod-status" >&2; exit 1; }
-          if grep -q 'admin/openont' package/openont/luci-mod-openont/root/usr/share/luci/menu.d/zzz-luci-mod-openont.json; then
-            echo "menu must not define admin/openont" >&2
-            exit 1
-          fi
-          grep -q '"path": "openont/overview"' package/openont/luci-mod-openont/root/usr/share/luci/menu.d/zzz-luci-mod-openont.json \
-            || { echo "menu must use openont/overview view path" >&2; exit 1; }
-          if grep -n "admin/openont\|System Overview" \
-            package/openont/luci-theme-openont/ucode/template/themes/openont/header.ut; then
-            echo "theme still references System Overview / admin/openont" >&2
-            exit 1
-          fi
-          # Makefile must overwrite stock status/overview with OpenONT dashboard
-          grep -q 'view/status/overview.js' package/openont/luci-mod-openont/Makefile \
-            || { echo "Makefile must install/overwrite status/overview.js" >&2; exit 1; }
           echo "files ok"
 
       - name: Executable bits (git index + working tree)
         run: |
           set -euo pipefail
-          # Must be 100755 in git — luci.mk installs root/ with cp -pR.
           exec_files=(
-            package/openont/luci-mod-openont/root/usr/libexec/rpcd/openont
             package/openont/openont-stats/files/etc/init.d/openont-stats
             package/openont/openont-stats/files/usr/sbin/openont-statsd
             package/openont/openont-stats/files/usr/sbin/openont-classify
@@ -172,10 +114,8 @@ jobs:
             package/openont/openont-dns/files/etc/init.d/openont-dns
             package/openont/openont-base/files/etc/uci-defaults/99-openont-defaults
             package/openont/openont-base/files/etc/profile.d/openont.sh
-            package/openont/luci-theme-openont/root/etc/uci-defaults/30_luci-theme-openont
+            package/openont/openont-webui/files/etc/uci-defaults/50-openont-webui
             scripts/openont/apply-config.sh
-            scripts/openont/strip-luci-wireless.sh
-            scripts/openont/strip-luci-network.sh
           )
           fail=0
           for f in "${exec_files[@]}"; do
@@ -195,37 +135,22 @@ jobs:
       - name: Config selects OpenONT packages
         run: |
           set -euo pipefail
-          for pkg in openont-core openont-base openont-dpi openont-stats openont-dns luci-mod-openont luci-theme-openont; do
-            grep -q "^CONFIG_PACKAGE_${pkg}=y" configs/openont.common.config \
-              || { echo "missing CONFIG_PACKAGE_${pkg}=y in openont.common.config" >&2; exit 1; }
+          cfg=configs/openont.common.config
+          for pkg in openont-core openont-base openont-dpi openont-stats openont-dns openont-webui \
+                     uhttpd uhttpd-mod-ubus rpcd rpcd-mod-ucode; do
+            grep -q "^CONFIG_PACKAGE_${pkg}=y" "$cfg" \
+              || { echo "missing CONFIG_PACKAGE_${pkg}=y in $cfg" >&2; exit 1; }
           done
-          grep -q 'openont-stats' package/openont/luci-mod-openont/Makefile \
-            || { echo "luci-mod-openont must DEPEND on openont-stats" >&2; exit 1; }
-          grep -q 'stats_rpc.sh' package/openont/luci-mod-openont/root/usr/libexec/rpcd/openont \
-            || { echo "rpcd must source stats_rpc.sh" >&2; exit 1; }
+          grep -q '+openont-webui' package/openont/openont-base/Makefile \
+            || { echo "openont-base must DEPEND on openont-webui" >&2; exit 1; }
+          grep -q 'stats_rpc' package/openont/openont-webui/files/usr/share/rpcd/ucode/openont.uc \
+            || { echo "rpcd plugin must load stats_rpc.sh helpers" >&2; exit 1; }
           grep -q 'ip_class\|MAP_FILE\|ipclass' package/openont/openont-stats/files/usr/sbin/openont-statsd \
             || { echo "statsd must attribute bytes via ip_class map" >&2; exit 1; }
           grep -q 'game_udp' package/openont/openont-stats/files/usr/sbin/openont-statsd \
             || { echo "statsd must support game_udp ports" >&2; exit 1; }
           grep -q 'http|' package/openont/openont-stats/files/usr/share/openont/buckets.schema \
             || { echo "buckets.schema missing http bucket" >&2; exit 1; }
-          # overview must stay lean after split
-          ov_lines=$(wc -l < package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/overview.js)
-          if [ "$ov_lines" -gt 500 ]; then
-            echo "overview.js too large ($ov_lines lines); keep chart/layout modules extracted" >&2
-            exit 1
-          fi
-          # Must not enable stock themes or luci meta that pulls stock theme
-          if grep -E '^CONFIG_PACKAGE_luci-theme-bootstrap=y' configs/openont.common.config; then
-            echo "bootstrap theme must not be enabled" >&2
-            exit 1
-          fi
-          grep -q 'CONFIG_PACKAGE_luci-theme-bootstrap is not set' configs/openont.common.config \
-            || { echo "common config should disable luci-theme-bootstrap" >&2; exit 1; }
-          grep -q 'CONFIG_PACKAGE_luci is not set' configs/openont.common.config \
-            || { echo "common config should not select luci meta package" >&2; exit 1; }
-          grep -q 'CONFIG_PACKAGE_luci-light is not set' configs/openont.common.config \
-            || { echo "common config should not select luci-light meta package" >&2; exit 1; }
           # Wireless NIC stack must be absent from source (not config-off / menu hide)
           test ! -d package/kernel/mac80211 \
             || { echo "package/kernel/mac80211 must be removed" >&2; exit 1; }
@@ -235,82 +160,50 @@ jobs:
             || { echo "package/network/services/hostapd must be removed" >&2; exit 1; }
           test ! -d package/network/utils/iwinfo \
             || { echo "package/network/utils/iwinfo must be removed" >&2; exit 1; }
-          # Core rpcd-mod-luci shadows the luci feed copy, which needs iwinfo.h
-          test -f package/openont/rpcd-mod-luci/Makefile \
-            || { echo "package/openont/rpcd-mod-luci must exist (feed copy needs iwinfo)" >&2; exit 1; }
-          if grep -nE 'iwinfo|IWINFO|dlopen|dlsym' package/openont/rpcd-mod-luci/src/luci.c; then
-            echo "rpcd-mod-luci must not reference iwinfo" >&2
-            exit 1
-          fi
-          if grep -n 'iwinfo' package/openont/rpcd-mod-luci/Makefile | grep -v '^[0-9]*:#'; then
-            echo "rpcd-mod-luci Makefile must not depend on iwinfo" >&2
-            exit 1
-          fi
           grep -q 'obj-$(CONFIG_WLAN) += wireless/' \
             target/linux/generic/hack-6.18/652-net-omit-in-tree-wlan-and-mac80211.patch \
             || { echo "kernel hack must omit drivers/net/wireless" >&2; exit 1; }
           grep -q 'obj-$(CONFIG_MAC80211)' \
             target/linux/generic/hack-6.18/652-net-omit-in-tree-wlan-and-mac80211.patch \
             || { echo "kernel hack must omit net/mac80211" >&2; exit 1; }
-          if grep -q 'admin/network/wireless' package/openont/luci-mod-openont/root/usr/share/luci/menu.d/zzz-luci-mod-openont.json; then
-            echo "do not hide wireless in OpenONT menu JSON; strip luci sources instead" >&2
-            exit 1
-          fi
-          if grep -E 'CONFIG_PACKAGE_(wpad|kmod-iwlwifi|kmod-mac80211) is not set' configs/openont.common.config; then
+          if grep -E 'CONFIG_PACKAGE_(wpad|kmod-iwlwifi|kmod-mac80211) is not set' "$cfg"; then
             echo "do not disable wireless via seed config; packages must be gone" >&2
             exit 1
           fi
           grep -q 'openont_is_wireless_netdev' package/openont/openont-core/files/usr/lib/openont/role.sh \
             || { echo "role.sh must reject wireless netdevs" >&2; exit 1; }
-          grep -q 'strip-luci-wireless' scripts/openont/apply-config.sh \
-            || { echo "apply-config must strip luci wireless sources" >&2; exit 1; }
-          grep -q 'strip-luci-network' scripts/openont/apply-config.sh \
-            || { echo "apply-config must strip stock interface/DHCP pages" >&2; exit 1; }
-          # OpenONT owns these menu paths; stock luci-mod-network pages are stripped.
-          for k in admin/network/network admin/network/dhcp; do
-            grep -q "\"$k\"" package/openont/luci-mod-openont/root/usr/share/luci/menu.d/zzz-luci-mod-openont.json \
-              || { echo "menu must map $k to an OpenONT view" >&2; exit 1; }
-          done
           echo "config selection ok"
 
-      - name: Theme and overview sources
+      - name: rpcd plugin and ACL
         run: |
           set -euo pipefail
-          test -f package/openont/luci-theme-openont/htdocs/luci-static/openont/cascade.css
-          test -f package/openont/luci-theme-openont/htdocs/luci-static/openont/theme-blue-sidebar.css
-          test -f package/openont/luci-theme-openont/htdocs/luci-static/resources/menu-openont.js
-          test -f package/openont/luci-theme-openont/ucode/template/themes/openont/header.ut
-          test -f package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/overview.js
-          grep -q 'o-overview' package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/overview.js \
-            || { echo "overview.js missing o-overview dashboard marker" >&2; exit 1; }
-          grep -q "object: 'openont'" package/openont/luci-mod-openont/htdocs/luci-static/resources/view/openont/overview.js \
-            || { echo "overview.js must use openont RPC" >&2; exit 1; }
-          grep -q 'mediaurlbase=/luci-static/openont' \
-            package/openont/openont-base/files/etc/uci-defaults/99-openont-defaults \
-            package/openont/luci-theme-openont/root/etc/uci-defaults/30_luci-theme-openont \
-            || { echo "uci-defaults must force openont mediaurlbase" >&2; exit 1; }
-          grep -q "menu-openont" package/openont/luci-theme-openont/ucode/template/themes/openont/footer.ut \
-            || { echo "footer must load menu-openont" >&2; exit 1; }
-          # No CLI leak strings in LuCI views
-          if grep -R -n -E 'CLI:|openont-port set |Same operations as openont-port' \
-            package/openont/luci-mod-openont/htdocs 2>/dev/null; then
-            echo "CLI / console leak strings found in UI sources" >&2
-            exit 1
-          fi
-          echo "theme and overview sources ok"
-
-      - name: i18n Check
-        run: |
-          set -euo pipefail
-          if grep -R -n -P '[\x{4e00}-\x{9fff}]' \
-            package/openont/luci-mod-openont/htdocs \
-            package/openont/luci-mod-openont/root/usr/share/luci \
-            package/openont/luci-theme-openont/ucode \
-            package/openont/luci-theme-openont/htdocs 2>/dev/null; then
-            echo "CJK found in UI sources; use gettext msgids" >&2
-            exit 1
-          fi
-          echo "i18n ok"
+          uc=package/openont/openont-webui/files/usr/share/rpcd/ucode/openont.uc
+          acl=package/openont/openont-webui/files/usr/share/rpcd/acl.d/openont-webui.json
+          python3 - "$uc" "$acl" <<'PY'
+          import json, re, sys
+          uc, acl = sys.argv[1], sys.argv[2]
+          src = open(uc, encoding="utf-8").read()
+          methods = set(re.findall(r"^\t([a-z_]+): M\(", src, re.M))
+          a = json.load(open(acl, encoding="utf-8"))["openont-webui"]
+          granted = set(a["read"]["ubus"]["openont"]) | set(a["write"]["ubus"]["openont"])
+          missing = sorted(methods - granted)
+          unknown = sorted(granted - methods)
+          if missing: sys.exit("ACL does not grant: " + ", ".join(missing))
+          if unknown: sys.exit("ACL grants methods the plugin lacks: " + ", ".join(unknown))
+          # Every method of the retired exec plugin is still served.
+          legacy = """status overview history dpi_status iface_status iface_create iface_ports
+            iface_delete iface_proto dhcp_status dhcp_leases dhcp_pool_set dhcp_static_set
+            dhcp_static_del ipgroup_list ipgroup_set ipgroup_del portmap_list portmap_add portmap_del
+            portmap_enable portmap_disable dmz_list dmz_add dmz_del dmz_enable dmz_disable
+            offload_detect offload_status offload_set pppoe_dial pppoe_hangup pppoe_redial dns_status
+            dns_set dns_upstream_list dns_upstream_set dns_upstream_del dns_domain_list dns_domain_set
+            dns_domain_del dns_filter_list dns_filter_set dns_filter_del dns_blocklist_set
+            dns_blocklist_del dns_rewrite_set dns_rewrite_del dns_client_set dns_client_del
+            dns_accel_list dns_accel_set dns_accel_del dns_accel_cfg dns_log""".split()
+          gone = sorted(set(legacy) - methods)
+          if gone: sys.exit("plugin dropped legacy methods: " + ", ".join(gone))
+          print(f"rpcd plugin ok: {len(methods)} methods, ACL matches")
+          PY
 
       - name: Shell syntax
         run: |
@@ -318,7 +211,6 @@ jobs:
           for f in \
             package/openont/openont-core/files/usr/lib/openont/*.sh \
             package/openont/openont-core/files/usr/sbin/openont-* \
-            package/openont/luci-mod-openont/root/usr/libexec/rpcd/openont \
             package/openont/openont-stats/files/usr/sbin/openont-statsd \
             package/openont/openont-stats/files/usr/sbin/openont-classify \
             package/openont/openont-stats/files/etc/init.d/openont-stats \
@@ -329,10 +221,9 @@ jobs:
             package/openont/openont-dns/files/usr/sbin/openont-dns \
             package/openont/openont-dns/files/etc/init.d/openont-dns \
             package/openont/openont-base/files/etc/uci-defaults/* \
-            package/openont/luci-theme-openont/root/etc/uci-defaults/* \
-            scripts/openont/apply-config.sh \
-            scripts/openont/strip-luci-wireless.sh \
-            scripts/openont/strip-luci-network.sh
+            package/openont/openont-webui/files/usr/lib/openont/*.sh \
+            package/openont/openont-webui/files/etc/uci-defaults/* \
+            scripts/openont/apply-config.sh
           do
             sh -n "$f"
           done
@@ -347,13 +238,13 @@ jobs:
             package/openont/openont-stats/files/usr/share/openont/buckets.sh \
             package/openont/openont-stats/files/usr/share/openont/buckets.json \
             package/openont/openont-dpi/src/buckets.gen.h \
+            package/openont/openont-webui/web/src/lib/buckets.json \
             || { echo "buckets artifacts out of date; run scripts/openont/gen-buckets.py" >&2; exit 1; }
           echo "bucket codegen ok"
 
       - name: DPI C sources compile (host smoke)
         run: |
           set -euo pipefail
-          # Syntax/link smoke on Ubuntu host — validates C builds against libnetfilter-queue.
           sudo apt-get update -qq
           sudo apt-get install -y -qq libnetfilter-queue-dev libnfnetlink-dev libmnl-dev
           cc -Wall -Wextra -O2 -o /tmp/openont-dpi-smoke \
@@ -379,24 +270,56 @@ jobs:
             package/openont/openont-dns/src/tls_hello.c \
             -lnetfilter_queue -lnfnetlink -lmnl
           test -x /tmp/openont-desync-smoke
-          python3 -c 'import json; m=json.load(open("package/openont/luci-mod-openont/root/usr/share/luci/menu.d/zzz-luci-mod-openont.json")); json.load(open("package/openont/luci-mod-openont/root/usr/share/rpcd/acl.d/luci-mod-openont.json")); d=m["admin/network/openont-dns"]; assert d["order"]==8 and d["action"]["type"]=="firstchild"; assert all("admin/network/openont-dns/"+n in m for n in ("general","upstreams","filter","accel","log"))'
           echo "dns unit tests ok"
 
-      - name: luci-bwc builds without iwinfo
+  webui:
+    name: Web UI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: package/openont/openont-webui/web
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package/openont/openont-webui/web/package-lock.json
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Translations
+        run: node scripts/i18n-missing.mjs --check > /dev/null
+
+      - name: Build and size budget
+        run: npm run build
+
+      - name: Prebuilt files match the source
         run: |
           set -euo pipefail
-          # The image build runs strip-luci-wireless.sh on the luci feed; check
-          # that it still turns upstream luci-bwc.c into a file that compiles
-          # without iwinfo.h.
-          tmp=$(mktemp -d)
-          src="$tmp/modules/luci-mod-status/src/luci-bwc.c"
-          mkdir -p "$(dirname "$src")"
-          curl -fsSL -o "$src" \
-            https://raw.githubusercontent.com/openwrt/luci/master/modules/luci-mod-status/src/luci-bwc.c
-          ./scripts/openont/strip-luci-wireless.sh "$tmp"
-          if grep -nE 'iwinfo\.h|iwinfo_' "$src"; then
-            echo "luci-bwc.c still references iwinfo after strip-luci-wireless.sh" >&2
+          # files/www is committed so the firmware build needs no Node.
+          git status --porcelain -- ../files/www
+          git diff --exit-code -- ../files/www \
+            || { echo "files/www is stale; run npm run build and commit it" >&2; exit 1; }
+          if [ -n "$(git status --porcelain --untracked-files=all -- ../files/www)" ]; then
+            echo "files/www has uncommitted build output" >&2
             exit 1
           fi
-          cc -Wall -c -o "$tmp/luci-bwc.o" "$src"
-          echo "luci-bwc ok"
+          echo "prebuilt web UI matches source"
+
+      - name: No external resources
+        run: |
+          set -euo pipefail
+          # The UI must work on a router without internet access.
+          if grep -rnoE '(src|href)="https?://' ../files/www; then
+            echo "web UI references external resources" >&2
+            exit 1
+          fi
+          echo "offline ok"

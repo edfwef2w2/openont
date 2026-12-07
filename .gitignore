@@ -37,3 +37,6 @@ git-src
 .vscode*
 /samples
 
+
+# agent-local working notes, not part of the shipped tree
+/AGENTS.md
