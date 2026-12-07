@@ -184,7 +184,7 @@ export default function Sqm() {
 							)}
 						</For>
 						<button type="button" class="oi-tab oi-tab-new" title={t('Add')} onClick={add}>
-							+ {t('Add')}
+							{t('Add')}
 						</button>
 					</div>
 

@@ -65,7 +65,7 @@ export function uploadModal(path: string): Promise<File | null> {
 							for={inputId}
 							style={pct() !== null ? { 'pointer-events': 'none', opacity: '0.6' } : undefined}
 						>
-							{t('Browse…')}
+							{t('Choose file...')}
 						</label>
 						<div
 							style={{
@@ -160,7 +160,7 @@ export function uploadModal(path: string): Promise<File | null> {
 							disabled={!file() || pct() !== null}
 							onClick={start}
 						>
-							{t('Upload file…')}
+							{t('Upload file...')}
 						</button>
 					</div>
 				</>

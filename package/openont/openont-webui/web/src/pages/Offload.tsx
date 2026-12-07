@@ -27,7 +27,7 @@ function Page(props: { initial: OffloadState }): JSX.Element {
 	const [state, setState] = createSignal<OffloadState>(props.initial || ({} as OffloadState));
 	const [selected, setSelected] = createSignal<string | undefined>(state().current);
 	const [err, setErr] = createSignal<string | null>(null);
-	const [busy, setBusy] = createSignal<'' | 'apply' | 'recommend' | 'refresh'>('');
+	const [busy, setBusy] = createSignal<'' | 'apply' | 'refresh'>('');
 
 	const modeDisabled = (m: string) => {
 		const st = state();
@@ -54,9 +54,9 @@ function Page(props: { initial: OffloadState }): JSX.Element {
 			.finally(() => setBusy(''));
 	};
 
-	const apply = (mode: string, kind: 'apply' | 'recommend') => {
+	const apply = (mode: string) => {
 		if (busy()) return;
-		setBusy(kind);
+		setBusy('apply');
 		rpc
 			.offloadSet(mode)
 			.then(() => {
@@ -65,6 +65,12 @@ function Page(props: { initial: OffloadState }): JSX.Element {
 			})
 			.catch((e) => setErr(errText(e) || t('Failed')))
 			.finally(() => setBusy(''));
+	};
+
+	/** Fills the radio selection with the recommended mode; does not submit (Save & Apply still required). */
+	const useRecommended = () => {
+		const m = state().recommend;
+		if (m) setSelected(m);
 	};
 
 	const active = () => !!state().current && state().current !== 'off';
@@ -185,18 +191,13 @@ function Page(props: { initial: OffloadState }): JSX.Element {
 						disabled={busy() !== ''}
 						onClick={() => {
 							const sel = selected();
-							if (sel && (MODES as readonly string[]).includes(sel)) apply(sel, 'apply');
+							if (sel && (MODES as readonly string[]).includes(sel)) apply(sel);
 						}}
 					>
 						{t('Save & Apply')}
 					</button>
-					<button
-						type="button"
-						class={'cbi-button' + (busy() === 'recommend' ? ' spinning' : '')}
-						disabled={busy() !== ''}
-						onClick={() => apply(state().recommend || 'software', 'recommend')}
-					>
-						{t('Apply recommended')}
+					<button type="button" class="cbi-button" disabled={busy() !== '' || !state().recommend} onClick={useRecommended}>
+						{t('Use recommended settings')}
 					</button>
 				</div>
 			</div>

@@ -13,7 +13,7 @@ export default function Reboot() {
 
 	const reboot = async () => {
 		if (busy()) return;
-		if (!(await confirm(t('Do you really want to reboot the device?'), { title: t('Reboot'), ok: t('Perform reboot') }))) return;
+		if (!(await confirm(t('Do you really want to reboot the device?'), { title: t('Reboot'), ok: t('Reboot') }))) return;
 		setBusy(true);
 		try {
 			await rpc.sysReboot();
@@ -35,7 +35,7 @@ export default function Reboot() {
 					</div>
 					<div class="o-action-btns">
 						<Button kind="negative" busy={busy()} onClick={reboot}>
-							{t('Perform reboot')}
+							{t('Reboot')}
 						</Button>
 					</div>
 				</div>

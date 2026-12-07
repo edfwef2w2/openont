@@ -76,7 +76,7 @@ export default function Flash() {
 
 	const reset = () =>
 		guard('reset', async () => {
-			if (!(await confirm(t('Do you really want to erase all settings?'), { title: t('Reset to defaults'), ok: t('Perform reset') })))
+			if (!(await confirm(t('Do you really want to erase all settings?'), { title: t('Reset to defaults'), ok: t('Reset to defaults') })))
 				return;
 			await rpc.sysReset();
 			waitForDevice(
@@ -244,7 +244,7 @@ export default function Flash() {
 									</div>
 									<div class="o-action-btns">
 										<Button kind="negative" busy={busy() === 'reset'} disabled={!!busy()} onClick={reset}>
-											{t('Perform reset')}
+											{t('Reset to defaults')}
 										</Button>
 									</div>
 								</div>

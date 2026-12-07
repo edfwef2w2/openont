@@ -96,7 +96,11 @@ footer {
 .o-card:hover,
 .btn:hover,
 .cbi-button:hover,
-.o-btn:hover {
+.o-btn:hover,
+.o-btn-primary:hover,
+.o-btn-secondary:hover,
+.o-btn-accent:hover,
+.o-btn-danger:hover {
 	transform: none !important;
 }
 
@@ -607,10 +611,16 @@ input[readonly] {
 	color: var(--bw-danger);
 }
 
-/* 8. Unified Buttons & Action Bars — Flat translucency ramp */
-.btn,
-.cbi-button,
-.o-btn {
+/* 8. Unified Buttons & Action Bars — Flat translucency ramp
+   5 canonical roles (AGENTS.md §2.1):
+     Primary:   .o-btn-primary   (aliases: .btn.primary, .cbi-button-apply, .cbi-button-save, .cbi-button-action)
+     Secondary: .o-btn-secondary (aliases: .btn, .cbi-button, .o-btn, .cbi-button-reset)
+     Accent:    .o-btn-accent    (aliases: .cbi-button-add, .cbi-button-fieldadd, .cbi-button-positive)
+     Danger:    .o-btn-danger    (aliases: .cbi-button-negative, .cbi-button-remove, .cbi-section-remove .cbi-button, .btn.danger)
+     Ghost:     .o-act-btn / .o-act-btn-danger (inline table row actions only, see section 9) */
+
+/* Shared button geometry & interaction states */
+:is(.btn, .cbi-button, .o-btn, .o-btn-primary, .o-btn-secondary, .o-btn-accent, .o-btn-danger) {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
@@ -624,8 +634,6 @@ input[readonly] {
 	font-size: 13px;
 	font-weight: 500;
 	line-height: 1;
-	color: var(--bw-gray-900) !important;
-	background: var(--o-tint-1) !important;
 	border: 1px solid transparent !important;
 	border-radius: var(--radius-sm);
 	box-shadow: none !important;
@@ -637,58 +645,69 @@ input[readonly] {
 		border-color var(--dur-fast) var(--ease-out);
 }
 
-.btn.spinning::before,
-.cbi-button.spinning::before,
-.o-btn.spinning::before {
+:is(.btn, .cbi-button, .o-btn, .o-btn-primary, .o-btn-secondary, .o-btn-accent, .o-btn-danger).spinning::before {
 	z-index: 1;
 }
 
+:is(.btn, .cbi-button, .o-btn, .o-btn-primary, .o-btn-secondary, .o-btn-accent, .o-btn-danger):focus {
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+:is(.btn, .cbi-button, .o-btn, .o-btn-primary, .o-btn-secondary, .o-btn-accent, .o-btn-danger):focus-visible {
+	outline: 2px solid var(--bw-blue-400);
+	outline-offset: 1px;
+}
+
+:is(.btn, .cbi-button, .o-btn, .o-btn-primary, .o-btn-secondary, .o-btn-accent, .o-btn-danger):disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	box-shadow: none !important;
+}
+
+/* Secondary action button — neutral tint (also default for bare .btn / .cbi-button / .o-btn & reset) */
+.o-btn-secondary,
+.btn,
+.cbi-button,
+.o-btn,
+.cbi-button-reset,
+.cbi-page-actions .cbi-button-reset {
+	color: var(--bw-gray-900) !important;
+	background: var(--o-tint-1) !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+.o-btn-secondary:hover:not(:disabled),
 .btn:hover:not(:disabled),
 .cbi-button:hover:not(:disabled),
-.o-btn:hover:not(:disabled) {
+.o-btn:hover:not(:disabled),
+.cbi-button-reset:hover:not(:disabled),
+.cbi-page-actions .cbi-button-reset:hover:not(:disabled) {
 	background: var(--o-tint-2) !important;
 	border-color: transparent !important;
 	color: var(--bw-gray-900) !important;
 	box-shadow: none !important;
 }
 
+.o-btn-secondary:active:not(:disabled),
 .btn:active:not(:disabled),
 .cbi-button:active:not(:disabled),
-.o-btn:active:not(:disabled) {
+.o-btn:active:not(:disabled),
+.cbi-button-reset:active:not(:disabled),
+.cbi-page-actions .cbi-button-reset:active:not(:disabled) {
 	background: var(--o-tint-3) !important;
 	border-color: transparent !important;
 	box-shadow: none !important;
 	transform: none;
 }
 
-.btn:focus,
-.cbi-button:focus,
-.o-btn:focus {
-	border-color: transparent !important;
-	box-shadow: none !important;
-}
-
-.btn:focus-visible,
-.cbi-button:focus-visible,
-.o-btn:focus-visible {
-	outline: 2px solid var(--bw-blue-400);
-	outline-offset: 1px;
-}
-
-.btn:disabled,
-.cbi-button:disabled,
-.o-btn:disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
-	box-shadow: none !important;
-}
-
 /* Primary action button — solid brand blue */
+.o-btn-primary,
 .btn.primary,
 .cbi-button-apply,
 .cbi-button-save,
-.cbi-button-action,
-.o-btn-primary {
+.cbi-button-action {
 	background: var(--o-pri-bg) !important;
 	border-color: transparent !important;
 	color: var(--o-pri-fg) !important;
@@ -697,11 +716,11 @@ input[readonly] {
 }
 
 /* Left check icon (preserve .spinning::before spinner when busy) */
+.o-btn-primary:not(.spinning)::before,
 .btn.primary:not(.spinning)::before,
 .cbi-button-apply:not(.spinning)::before,
 .cbi-button-save:not(.spinning)::before,
-.cbi-button-action:not(.spinning)::before,
-.o-btn-primary:not(.spinning)::before {
+.cbi-button-action:not(.spinning)::before {
 	--o-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 12 9 17 20 6'/%3E%3C/svg%3E");
 	content: "";
 	display: inline-block;
@@ -713,11 +732,11 @@ input[readonly] {
 	mask: var(--o-icon) center / contain no-repeat;
 }
 
+.o-btn-primary:hover:not(:disabled),
 .btn.primary:hover:not(:disabled),
 .cbi-button-apply:hover:not(:disabled),
 .cbi-button-save:hover:not(:disabled),
-.cbi-button-action:hover:not(:disabled),
-.o-btn-primary:hover:not(:disabled) {
+.cbi-button-action:hover:not(:disabled) {
 	background: var(--o-pri-bg-hover) !important;
 	border-color: transparent !important;
 	color: var(--o-pri-fg) !important;
@@ -725,11 +744,11 @@ input[readonly] {
 	transform: none;
 }
 
+.o-btn-primary:active:not(:disabled),
 .btn.primary:active:not(:disabled),
 .cbi-button-apply:active:not(:disabled),
 .cbi-button-save:active:not(:disabled),
-.cbi-button-action:active:not(:disabled),
-.o-btn-primary:active:not(:disabled) {
+.cbi-button-action:active:not(:disabled) {
 	background: var(--o-pri-bg-active) !important;
 	border-color: transparent !important;
 	color: var(--o-pri-fg) !important;
@@ -801,7 +820,8 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	display: none;
 }
 
-/* Add / secondary accent button — flat blue tint */
+/* Add / Accent button — flat blue tint */
+.o-btn-accent,
 .cbi-button-add,
 .cbi-button-fieldadd,
 .cbi-button-positive {
@@ -812,6 +832,7 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	box-shadow: none !important;
 }
 
+.o-btn-accent:hover:not(:disabled),
 .cbi-button-add:hover:not(:disabled),
 .cbi-button-fieldadd:hover:not(:disabled),
 .cbi-button-positive:hover:not(:disabled) {
@@ -821,6 +842,7 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	box-shadow: none !important;
 }
 
+.o-btn-accent:active:not(:disabled),
 .cbi-button-add:active:not(:disabled),
 .cbi-button-fieldadd:active:not(:disabled),
 .cbi-button-positive:active:not(:disabled) {
@@ -829,31 +851,8 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	box-shadow: none !important;
 }
 
-/* Reset is a neutral secondary action, NOT destructive red */
-.cbi-button-reset,
-.cbi-page-actions .cbi-button-reset {
-	background: var(--o-tint-1) !important;
-	border-color: transparent !important;
-	color: var(--bw-gray-900) !important;
-	box-shadow: none !important;
-}
-
-.cbi-button-reset:hover:not(:disabled),
-.cbi-page-actions .cbi-button-reset:hover:not(:disabled) {
-	background: var(--o-tint-2) !important;
-	border-color: transparent !important;
-	color: var(--bw-gray-900) !important;
-	box-shadow: none !important;
-}
-
-.cbi-button-reset:active:not(:disabled),
-.cbi-page-actions .cbi-button-reset:active:not(:disabled) {
-	background: var(--o-tint-3) !important;
-	border-color: transparent !important;
-	box-shadow: none !important;
-}
-
-/* Destructive button — flat rose tint */
+/* Danger / destructive button — flat rose tint */
+.o-btn-danger,
 .cbi-button-negative,
 .cbi-button-remove,
 .cbi-section-remove .cbi-button,
@@ -864,6 +863,7 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	box-shadow: none !important;
 }
 
+.o-btn-danger:hover:not(:disabled),
 .cbi-button-negative:hover:not(:disabled),
 .cbi-button-remove:hover:not(:disabled),
 .cbi-section-remove .cbi-button:hover:not(:disabled),
@@ -874,6 +874,7 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	box-shadow: none !important;
 }
 
+.o-btn-danger:active:not(:disabled),
 .cbi-button-negative:active:not(:disabled),
 .cbi-button-remove:active:not(:disabled),
 .cbi-section-remove .cbi-button:active:not(:disabled),
@@ -883,6 +884,7 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	box-shadow: none !important;
 }
 
+.o-btn-danger:focus-visible,
 .cbi-button-negative:focus-visible,
 .cbi-button-remove:focus-visible,
 .cbi-section-remove .cbi-button:focus-visible,

@@ -94,7 +94,7 @@ function portEditor(id: string, initial: string[], freeInit: string[], single: b
 				<select
 					id={id}
 					class="o-input"
-					aria-label={t('Add port…')}
+					aria-label={t('Add port...')}
 					onChange={(e) => {
 						const v = e.currentTarget.value;
 						e.currentTarget.value = '';
@@ -103,7 +103,7 @@ function portEditor(id: string, initial: string[], freeInit: string[], single: b
 						setFree(free().filter((f) => f !== v));
 					}}
 				>
-					<option value="">{t('Add port…')}</option>
+					<option value="">{t('Add port...')}</option>
 					<For each={avail()}>{(n) => <option value={n}>{n}</option>}</For>
 				</select>
 			</Show>
