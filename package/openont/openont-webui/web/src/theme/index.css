@@ -1384,7 +1384,7 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	background: var(--bw-warn);
 }
 
-/* Tier 1 — hero card (L1: surface + border + shadow, status accent on the left) */
+/* Tier 1 — hero card (L1: surface + border + shadow; state is carried by the dot + coloured label) */
 .o-hero {
 	position: relative;
 	display: grid;
@@ -1395,18 +1395,6 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	border-radius: var(--radius-md);
 	box-shadow: var(--shadow-sm);
 	overflow: hidden;
-}
-
-.o-hero::before {
-	content: "";
-	position: absolute;
-	inset: 0 auto 0 0;
-	width: 3px;
-	background: var(--bw-success);
-}
-
-.o-hero.is-down::before {
-	background: var(--bw-danger);
 }
 
 .o-hero-cell {
