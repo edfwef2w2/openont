@@ -1,1 +1,0 @@
-import{Y as e}from"./index-VnjAGh_P.js";const t=(s,a={})=>e("openont",s,a),c={ifaceStatus:()=>t("iface_status"),dhcpStatus:()=>t("dhcp_status"),dhcpLeases:()=>t("dhcp_leases"),offloadDetect:()=>t("offload_detect")};export{c as n};

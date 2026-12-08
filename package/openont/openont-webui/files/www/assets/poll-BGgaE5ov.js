@@ -1,0 +1,1 @@
+import{a as n}from"./index-Be8heDJE.js";function r(l,o){let e,t=!1,i=!1;const a=async()=>{if(!i){if(!document.hidden&&!t){t=!0;try{await l()}catch{}finally{t=!1}}i||(e=window.setTimeout(a,o*1e3))}};e=window.setTimeout(a,o*1e3),n(()=>{i=!0,window.clearTimeout(e)})}export{r as u};

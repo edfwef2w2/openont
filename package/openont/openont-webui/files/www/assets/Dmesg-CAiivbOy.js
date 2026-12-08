@@ -1,1 +1,0 @@
-import{b as e,t}from"./index-VnjAGh_P.js";import{L as r}from"./logview-mc6IqTc8.js";function i(){return e(r,{get title(){return t("Kernel Log")},kind:"kernel",id:"content_dmesg"})}export{i as default};

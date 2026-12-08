@@ -1,0 +1,1 @@
+import{b as t,t as e}from"./index-Be8heDJE.js";import{L as o}from"./logview-oZ1xAQ5e.js";function s(){return t(o,{get title(){return e("System Log")},kind:"system",id:"content_syslog"})}export{s as default};
