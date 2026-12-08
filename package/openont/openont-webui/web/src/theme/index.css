@@ -275,6 +275,29 @@ footer {
 	animation: o-panel-in var(--dur-panel, 0.4s) var(--ease-out) both;
 }
 
+/* Page entrance (AGENTS.md §3.3): every page root mounted into #view — on a route
+   change and again when a page swaps its loading placeholder for content — fades
+   up once. Keyed on DOM insertion, so it needs no JS and covers every page alike
+   (before this only pages with tab panels animated). Tabbed routes also animate
+   the shell-rendered title when it first appears. */
+@keyframes o-page-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+#view > *,
+#tabmenu > .o-page-title {
+	/* backwards, not both: once finished no transform stays on the page root, so
+	   position:fixed descendants (chart tooltips) stay relative to the viewport */
+	animation: o-page-in var(--dur-panel, 0.4s) var(--ease-out) backwards;
+}
+
 /* 4. Typography hierarchy */
 .cbi-map > h2,
 #view > h2,
@@ -1673,6 +1696,8 @@ html.is-layout-narrow .o-hint {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	#view > *,
+	#tabmenu > .o-page-title,
 	.cbi-section-node-tabbed > [data-tab-active="true"],
 	.oi-panel:not([hidden]) {
 		animation: none !important;
