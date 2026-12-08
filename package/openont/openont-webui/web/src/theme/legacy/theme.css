@@ -50,9 +50,12 @@
 	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
 	--shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);
 	--shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.1);
-	/* UI font stack: Nunito / Noto Sans SC / system sans (readable admin UI) */
-	--font-ui: "Nunito", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
-	--font-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", ui-monospace, Consolas, "Liberation Mono", monospace;
+	/* System font stacks only (AGENTS.md §1.4): nothing is downloaded. Each OS
+	   uses its own designed Latin + CJK pairing: macOS/iOS SF + PingFang,
+	   Windows Microsoft YaHei UI (Latin and CJK from one family),
+	   Linux/Android Noto Sans CJK. */
+	--font-ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--font-mono: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
 
 	/* Motion — slower, calmer pacing */
 	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -855,9 +858,8 @@ a:hover {
 	background: var(--bw-gray-50);
 	border: 1px dashed var(--bw-gray-200);
 	border-radius: var(--radius-sm);
-	font-family: var(--font-mono);
 	line-height: 1.55;
-	word-break: break-all;
+	word-break: break-word;
 }
 
 .o-alert {
@@ -1639,12 +1641,12 @@ html.is-layout-narrow .bw-theme-toggle-text {
 }
 
 .o-profile .name { font-size: 13px; opacity: 0.95; margin: 0; }
-.o-profile .state { font-size: 28px; font-weight: 600; margin: 8px 0 4px; line-height: 1.1; }
+.o-profile .state { font-size: 22px; font-weight: 600; margin: 8px 0 4px; line-height: 1.1; }
 .o-profile .state small { font-size: 13px; font-weight: 400; margin-left: 4px; }
 .o-profile .uptime { font-size: 12px; opacity: 0.9; margin: 0; }
 
 .o-rate-line { margin: 10px 0; font-size: 13px; }
-.o-rate-line .val { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.o-rate-line .val { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .o-rate-line.up .val { color: var(--bw-warn, #d97706); }
 .o-rate-line.down .val { color: var(--bw-blue-500, #1a7fd4); }
 .o-rate-line .unit { font-size: 12px; color: var(--bw-gray-500, #6b7f93); margin-left: 4px; }
@@ -1705,7 +1707,7 @@ html.is-layout-narrow .bw-theme-toggle-text {
 }
 
 .o-if-list .name { font-weight: 600; font-size: 13px; }
-.o-if-list .meta { font-size: 11px; color: var(--bw-gray-500, #6b7f93); margin-top: 2px; }
+.o-if-list .meta { font-size: 12px; color: var(--bw-gray-500, #6b7f93); margin-top: 2px; }
 
 .o-popover {
 	display: none;

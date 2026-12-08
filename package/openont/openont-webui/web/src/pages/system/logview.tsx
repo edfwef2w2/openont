@@ -95,6 +95,11 @@ export function LogView(props: { title: string; kind: 'system' | 'kernel'; id: s
 
 	return (
 		<div class="cbi-map" id={props.id}>
+			<div class="cbi-map-descr">
+				{props.kind === 'kernel'
+					? t('Messages from the kernel ring buffer, newest at the bottom.')
+					: t('Messages from the system log, newest at the bottom.')}
+			</div>
 			<Show
 				when={!log.error}
 				fallback={
@@ -132,7 +137,7 @@ export function LogView(props: { title: string; kind: 'system' | 'kernel'; id: s
 							<label
 								class="cbi-checkbox"
 								style={{
-									'font-size': '12.5px',
+									'font-size': '12px',
 									color: 'var(--bw-gray-700)',
 									cursor: 'pointer',
 									'user-select': 'none',

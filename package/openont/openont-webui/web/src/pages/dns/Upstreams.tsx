@@ -19,15 +19,14 @@ const load = (): Promise<Data> =>
 
 const s = (v: unknown) => (v == null ? '' : String(v));
 
-const MONO = { 'font-family': 'var(--font-mono)', 'font-size': '12.5px' } as const;
+const MONO = { 'font-family': 'var(--font-mono)', 'font-size': '12px' } as const;
 const TAG = {
 	display: 'inline-block',
 	padding: '1px 6px',
-	'border-radius': '4px',
+	'border-radius': 'var(--radius-sm)',
 	background: 'var(--bw-gray-100)',
 	border: '1px solid var(--bw-gray-200)',
-	'font-family': 'var(--font-mono)',
-	'font-size': '11.5px',
+	'font-size': '12px',
 	'font-weight': '500',
 	color: 'var(--bw-gray-700)'
 } as const;
@@ -102,7 +101,7 @@ export default function Upstreams() {
 							{
 								key: 'group',
 								label: t('Group'),
-								format: (row) => (row.group ? <span style={MONO}>{row.group}</span> : null)
+								format: (row) => (row.group ? <span>{row.group}</span> : null)
 							},
 							{
 								key: 'proto',
@@ -117,7 +116,7 @@ export default function Upstreams() {
 										<span>
 											<span style={{ ...MONO, color: 'var(--bw-gray-900)' }}>{row.address}</span>
 											{row.tls_host ? (
-												<span style={{ ...MONO, color: 'var(--bw-gray-500)', 'margin-left': '8px', 'font-size': '11.5px' }}>
+												<span style={{ ...MONO, color: 'var(--bw-gray-500)', 'margin-left': '8px', 'font-size': '12px' }}>
 													{row.tls_host}
 												</span>
 											) : null}
@@ -128,7 +127,7 @@ export default function Upstreams() {
 								key: 'port',
 								label: t('Port'),
 								format: (row) =>
-									row.port ? <span style={{ ...MONO, 'font-variant-numeric': 'tabular-nums' }}>{row.port}</span> : null
+									row.port ? <span style={{ 'font-variant-numeric': 'tabular-nums' }}>{row.port}</span> : null
 							},
 							{ key: 'enabled', label: t('State'), format: (row) => <StatePill on={!!row.enabled} /> }
 						]}
@@ -206,12 +205,12 @@ export default function Upstreams() {
 							{
 								key: 'group',
 								label: t('Group'),
-								format: (row) => (row.group ? <span style={MONO}>{row.group}</span> : null)
+								format: (row) => (row.group ? <span>{row.group}</span> : null)
 							},
 							{
 								key: 'nftset',
 								label: t('nft set'),
-								format: (row) => (row.nftset ? <span style={MONO}>{row.nftset}</span> : null)
+								format: (row) => (row.nftset ? <span>{row.nftset}</span> : null)
 							}
 						]}
 						fields={[

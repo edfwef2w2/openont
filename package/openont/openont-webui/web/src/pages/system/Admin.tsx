@@ -62,8 +62,8 @@ export default function Admin() {
 	};
 
 	return (
-		<CbiMap title={t('Router Password')} descr={t('Changes the administrator password for accessing the device')}>
-			<CbiSection>
+		<CbiMap title={t('Administration')} descr={t('Changes the administrator password for accessing the device')}>
+			<CbiSection title={t('Router Password')}>
 				<CbiValue
 					label={t('Password')}
 					for="widget.cbid.json.password.pw1"

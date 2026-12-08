@@ -8,6 +8,7 @@ import { drawPie, drawRateCharts, rateParts, resyncHover, useDashCharts, type Ra
 import { t } from '~/i18n';
 import { fmtUptime } from '~/lib/format';
 import { usePoll } from '~/lib/poll';
+import { StatusDot } from './network/view';
 
 const RATE_SPAN = 300;
 
@@ -35,7 +36,7 @@ function Dash(props: { ov: Ov; hist: History }) {
 
 	const [ov, setOv] = createSignal<Ov>(props.ov);
 	const [pieWindow, setPieWindow] = createSignal(30);
-	const [pieTitle, setPieTitle] = createSignal(t('App traffic (last 30 minutes)'));
+	const [pieNote, setPieNote] = createSignal('');
 
 	const applyHistory = (hist: History) => {
 		if (hist && hist.apps) st.lastApps = hist.apps;
@@ -49,17 +50,12 @@ function Dash(props: { ov: Ov; hist: History }) {
 		}
 	};
 
+	/** Title stays "App traffic"; the note only says when fewer minutes than selected were sampled. */
 	const updatePieTitle = (hist: History) => {
 		const selected = pieWindow() || 30;
 		const eff = hist && hist.effective_window != null ? parseInt(String(hist.effective_window), 10) : selected;
-		if (!eff || eff <= 0) return setPieTitle(t('App traffic (sampling…)'));
-		if (eff < selected) return setPieTitle(t('App traffic (last %d minutes)', eff));
-		const titles: Record<number, string> = {
-			30: t('App traffic (last 30 minutes)'),
-			60: t('App traffic (last 1 hour)'),
-			1440: t('App traffic (last 1 day)')
-		};
-		setPieTitle(titles[selected] || titles[30]);
+		if (!eff || eff <= 0) return setPieNote(t('Sampling…'));
+		setPieNote(eff < selected ? t('%d min sampled', eff) : '');
 	};
 
 	const refreshHistory = async () => {
@@ -99,233 +95,159 @@ function Dash(props: { ov: Ov; hist: History }) {
 	const hasCpu = () => typeof ov().cpu === 'number' && !Number.isNaN(ov().cpu);
 	const hasMem = () => typeof ov().mem === 'number' && !Number.isNaN(ov().mem);
 
+	const wanUp = () => !!ov().wan_connected;
+
 	return (
-		<div class="o-overview" ref={root}>
-			<div class="o-section-bar" style={{ 'margin-bottom': '14px' }}>
-				<h2 class="o-page-title" style={{ margin: 0 }}>
+		<div class="cbi-map o-ov" ref={root}>
+			<div class="o-section-bar o-page-head">
+				<h2 class="o-page-title" {...{ name: 'content' }}>
 					{t('Overview')}
 				</h2>
 				<Show when={hasCpu() || hasMem()}>
-					<div
-						style={{
-							display: 'inline-flex',
-							'align-items': 'center',
-							gap: '14px',
-							'font-size': '12.5px',
-							color: 'var(--bw-gray-500)',
-							'font-variant-numeric': 'tabular-nums'
-						}}
-					>
+					<div class="o-sys-meters">
 						<Show when={hasCpu()}>
-							<span>
-								{t('CPU')}{' '}
-								<strong style={{ color: 'var(--bw-gray-900)', 'font-weight': 600 }}>
-									{Math.round(ov().cpu)}%
-								</strong>
-							</span>
+							<Meter label={t('CPU')} value={ov().cpu} />
 						</Show>
 						<Show when={hasMem()}>
-							<span>
-								{t('Memory')}{' '}
-								<strong style={{ color: 'var(--bw-gray-900)', 'font-weight': 600 }}>
-									{Math.round(ov().mem)}%
-								</strong>
-							</span>
+							<Meter label={t('Memory')} value={ov().mem} />
 						</Show>
 					</div>
 				</Show>
 			</div>
+			<div class="cbi-map-descr">{t('Live status of the WAN link, clients, interfaces and traffic.')}</div>
 
-			<div class="o-row o-dash">
-				<div class="o-col" data-span="0.5">
-					<div
-						class={'o-card o-profile' + (ov().wan_connected ? '' : ' offline')}
-						id="o-profile"
-						style={{
-							display: 'flex',
-							'flex-direction': 'column',
-							'justify-content': 'space-between',
-							gap: '8px'
-						}}
-					>
-						<p class="name" style={{ 'font-weight': 600, 'letter-spacing': '-0.01em' }}>
-							{ov().hostname || 'OpenONT'}
-						</p>
-						<p class="state" style={{ margin: '4px 0' }}>
-							<span id="o-wan-state">{ov().wan_connected ? t('Connected') : t('Disconnected')}</span>{' '}
-							<small>{t('WAN')}</small>
-						</p>
-						<p class="uptime" id="o-uptime" style={{ 'font-variant-numeric': 'tabular-nums' }}>
-							{t('Uptime') + ': ' + fmtUptime(ov().uptime_sec)}
-						</p>
+			{/* Tier 1: the only raised card on the page — link state and live rates */}
+			<div class={'o-hero' + (wanUp() ? '' : ' is-down')} id="o-profile">
+				<div class="o-hero-cell o-hero-status">
+					<div class="o-hero-lbl">{t('WAN')}</div>
+					<div class="o-hero-state">
+						<StatusDot tone={wanUp() ? 'ok' : 'err'} />
+						<span id="o-wan-state">{wanUp() ? t('Connected') : t('Disconnected')}</span>
+					</div>
+					<div class="o-hero-sub" id="o-uptime">
+						{(ov().hostname || 'OpenONT') + ' · ' + t('Uptime') + ' ' + fmtUptime(ov().uptime_sec)}
 					</div>
 				</div>
-
-				<div class="o-col" data-span="0.5">
-					<div class="o-card">
-						<div class="o-section-bar" style={{ 'margin-bottom': '10px' }}>
-							<h3 class="o-section-title" style={{ margin: 0 }}>
-								{t('Rate status')}
-							</h3>
-						</div>
-						<div
-							class="o-rate-line up"
-							style={{
-								display: 'flex',
-								'align-items': 'baseline',
-								'justify-content': 'space-between',
-								margin: 0,
-								padding: '4px 0 8px',
-								'border-bottom': '1px solid var(--bw-gray-100)'
-							}}
-						>
-							<span>
-								<span class="val" id="o-tx-val">{tx().v}</span>
-								<span class="unit" id="o-tx-unit">{tx().u}</span>
-							</span>
-							<span class="o-rate-side-lbl" style={{ 'margin-left': '12px' }}>
-								{t('Upload')}
-							</span>
-						</div>
-						<div
-							class="o-rate-line down"
-							style={{
-								display: 'flex',
-								'align-items': 'baseline',
-								'justify-content': 'space-between',
-								margin: 0,
-								padding: '8px 0 2px'
-							}}
-						>
-							<span>
-								<span class="val" id="o-rx-val">{rx().v}</span>
-								<span class="unit" id="o-rx-unit">{rx().u}</span>
-							</span>
-							<span class="o-rate-side-lbl" style={{ 'margin-left': '12px' }}>
-								{t('Download')}
-							</span>
-						</div>
+				<div class="o-hero-cell o-rate-line up">
+					<div class="o-hero-lbl">
+						<i class="o-key" aria-hidden="true" />
+						{t('Upload')}
+					</div>
+					<div class="o-hero-num">
+						<span id="o-tx-val">{tx().v}</span>
+						<span class="o-hero-unit" id="o-tx-unit">
+							{tx().u}
+						</span>
 					</div>
 				</div>
-
-				<div class="o-col" data-span="1">
-					<div class="o-card">
-						<div class="o-section-bar" style={{ 'margin-bottom': '10px' }}>
-							<h3 class="o-section-title" style={{ margin: 0 }}>
-								{t('Physical connections')}
-							</h3>
-						</div>
-						<div class="o-stat-grid">
-							<div>
-								<div class="num" id="o-hosts">{n(ov().hosts)}</div>
-								<div class="lbl">{t('Hosts')}</div>
-							</div>
-							<div>
-								<div class="num" id="o-conns">{n(ov().connections)}</div>
-								<div class="lbl">{t('Connections')}</div>
-							</div>
-							<div>
-								<div class="num" id="o-wired">{n(ov().wired)}</div>
-								<div class="lbl">{t('Wired')}</div>
-							</div>
-						</div>
+				<div class="o-hero-cell o-rate-line down">
+					<div class="o-hero-lbl">
+						<i class="o-key" aria-hidden="true" />
+						{t('Download')}
+					</div>
+					<div class="o-hero-num">
+						<span id="o-rx-val">{rx().v}</span>
+						<span class="o-hero-unit" id="o-rx-unit">
+							{rx().u}
+						</span>
 					</div>
 				</div>
+			</div>
 
-				<div class="o-col" data-span="1">
-					<div class="o-card">
-						<div class="o-section-bar" style={{ 'margin-bottom': '12px' }}>
-							<h3 class="o-section-title" style={{ margin: 0 }}>
-								{t('Interface status')}
+			{/* Tier 2: live rate history, full width */}
+			<div class="cbi-section o-ov-rates">
+				<h3>{t('Upload / download rate (last 5 minutes)')}</h3>
+				<div class="o-rate-pair">
+					<div class="o-chart-box sm">
+						<canvas id="o-rate-up-canvas" width={640} height={140} />
+						<div id="o-rate-tip-up" class="o-chart-tip" />
+					</div>
+					<div class="o-chart-box sm">
+						<canvas id="o-rate-down-canvas" width={640} height={120} />
+						<div id="o-rate-tip-down" class="o-chart-tip" />
+					</div>
+				</div>
+			</div>
+
+			{/* Tier 3: supporting detail, kept quiet */}
+			<div class="cbi-section">
+				<div class="o-ov-detail">
+					<div class="o-ov-col">
+						<h3>{t('Interface status')}</h3>
+						<dl class="o-inline-stats">
+							<div>
+								<dt>{t('Hosts')}</dt>
+								<dd id="o-hosts">{n(ov().hosts)}</dd>
+							</div>
+							<div>
+								<dt>{t('Wired')}</dt>
+								<dd id="o-wired">{n(ov().wired)}</dd>
+							</div>
+							<div>
+								<dt>{t('Connections')}</dt>
+								<dd id="o-conns">{n(ov().connections)}</dd>
+							</div>
+							<div>
+								<dt>{t('DHCP pool free')}</dt>
+								<dd id="o-dhcp-rem">{n(ov().dhcp_remaining)}</dd>
+							</div>
+						</dl>
+						<table class="oi-table" id="o-if-list">
+							<thead>
+								<tr>
+									<th>{t('Interface')}</th>
+									<th>{t('Protocol')}</th>
+									<th>{t('IP address')}</th>
+									<th>{t('Ports')}</th>
+								</tr>
+							</thead>
+							<tbody>
+								<For
+									each={ov().interfaces || []}
+									fallback={
+										<tr>
+											<td colSpan={4} class="oi-faint">
+												{t('Bind interfaces under Network → Interfaces')}
+											</td>
+										</tr>
+									}
+								>
+									{(ifc) => <IfaceRow ifc={ifc} />}
+								</For>
+							</tbody>
+						</table>
+					</div>
+					<div class="o-ov-col">
+						<div class="o-section-bar">
+							<h3 id="o-pie-title">
+								{t('App traffic')}
+								<Show when={pieNote()}>
+									<span class="o-title-note">{pieNote()}</span>
+								</Show>
 							</h3>
-						</div>
-						<div
-							class="o-if-summary"
-							style={{
-								'padding-bottom': '12px',
-								'margin-bottom': '12px',
-								'border-bottom': '1px solid var(--bw-gray-100)'
-							}}
-						>
-							<div class="item">
-								<div class="num" id="o-wan-n">{n(ov().wan_enabled)}</div>
-								<div class="lbl">{t('WAN enabled')}</div>
-							</div>
-							<div class="item">
-								<div class="num" id="o-lan-n">{n(ov().lan_enabled)}</div>
-								<div class="lbl">{t('LAN enabled')}</div>
-							</div>
-							<div class="item">
-								<div class="num" id="o-dhcp-rem">{n(ov().dhcp_remaining)}</div>
-								<div class="lbl">{t('DHCP pool free')}</div>
-							</div>
-						</div>
-						<ul class="o-if-list" id="o-if-list">
-							<For
-								each={ov().interfaces || []}
-								fallback={
-									<li style={{ 'text-align': 'left' }}>
-										<div class="name">{t('No binding')}</div>
-										<div class="meta">{t('Bind interfaces under Network → Interfaces')}</div>
-									</li>
-								}
+							<select
+								class="o-select o-toolbar-select o-select-compact"
+								id="o-pie-window"
+								aria-label={t('Time range')}
+								onChange={(e) => {
+									setPieWindow(parseInt(e.currentTarget.value, 10) || 30);
+									void refreshHistory();
+								}}
 							>
-								{(ifc) => <IfaceItem ifc={ifc} />}
-							</For>
-						</ul>
-					</div>
-				</div>
-
-				<div class="o-col o-charts-strip" data-span="1">
-					<div class="o-charts-pair">
-						<div class="o-charts-tile o-charts-pie">
-							<div class="o-card">
-								<div class="o-section-bar" style={{ 'margin-bottom': '12px', gap: '8px 12px' }}>
-									<h3 class="o-section-title" id="o-pie-title" style={{ margin: 0 }}>
-										{pieTitle()}
-									</h3>
-									<select
-										class="o-select o-toolbar-select"
-										id="o-pie-window"
-										style={{ height: '28px', padding: '0 8px', 'font-size': '12px' }}
-										onChange={(e) => {
-											setPieWindow(parseInt(e.currentTarget.value, 10) || 30);
-											void refreshHistory();
-										}}
-									>
-										<option value="30" selected={pieWindow() === 30}>
-											{t('Last 30 minutes')}
-										</option>
-										<option value="60" selected={pieWindow() === 60}>
-											{t('Last 1 hour')}
-										</option>
-										<option value="1440" selected={pieWindow() === 1440}>
-											{t('Last 1 day')}
-										</option>
-									</select>
-								</div>
-								<div class="o-chart-box" id="o-pie-box">
-									<canvas id="o-pie-canvas" width={320} height={260} />
-									<div id="o-pie-tip" class="o-chart-tip" />
-								</div>
-							</div>
+								<option value="30" selected={pieWindow() === 30}>
+									{t('Last 30 minutes')}
+								</option>
+								<option value="60" selected={pieWindow() === 60}>
+									{t('Last 1 hour')}
+								</option>
+								<option value="1440" selected={pieWindow() === 1440}>
+									{t('Last 1 day')}
+								</option>
+							</select>
 						</div>
-						<div class="o-charts-tile o-charts-rate">
-							<div class="o-card">
-								<div class="o-section-bar" style={{ 'margin-bottom': '12px' }}>
-									<h3 class="o-section-title" style={{ margin: 0 }}>
-										{t('Upload / download rate (last 5 minutes)')}
-									</h3>
-								</div>
-								<div class="o-chart-box sm">
-									<canvas id="o-rate-up-canvas" width={640} height={140} />
-									<div id="o-rate-tip-up" class="o-chart-tip" />
-								</div>
-								<div class="o-chart-box sm">
-									<canvas id="o-rate-down-canvas" width={640} height={120} />
-									<div id="o-rate-tip-down" class="o-chart-tip" />
-								</div>
-							</div>
+						<div class="o-chart-box o-pie-box" id="o-pie-box">
+							<canvas id="o-pie-canvas" width={320} height={260} />
+							<div id="o-pie-tip" class="o-chart-tip" />
 						</div>
 					</div>
 				</div>
@@ -334,56 +256,33 @@ function Dash(props: { ov: Ov; hist: History }) {
 	);
 }
 
-function IfaceItem(props: { ifc: Iface }) {
+function Meter(props: { label: string; value: number }) {
+	const pct = () => Math.max(0, Math.min(100, Math.round(props.value)));
+	return (
+		<div class="o-meter" title={`${props.label} ${pct()}%`}>
+			<span class="o-meter-lbl">{props.label}</span>
+			<span class="o-meter-bar" aria-hidden="true">
+				<span style={{ width: pct() + '%' }} classList={{ hot: pct() >= 85 }} />
+			</span>
+			<strong>{pct()}%</strong>
+		</div>
+	);
+}
+
+function IfaceRow(props: { ifc: Iface }) {
 	const ifc = () => props.ifc;
 	const up = () => !!(ifc().up || (ifc() as Iface & { link?: string }).link === 'up');
-	const state = () => (up() ? t('Connected') : t('Disconnected'));
 	return (
-		<li class={up() ? 'up' : 'down'} style={{ 'text-align': 'left' }}>
-			<div class="name" style={{ display: 'inline-flex', 'align-items': 'center', gap: '6px' }}>
-				<span
-					aria-hidden="true"
-					style={{
-						width: '6px',
-						height: '6px',
-						'border-radius': '50%',
-						background: up() ? 'var(--bw-success)' : 'var(--bw-danger)',
-						'flex-shrink': 0
-					}}
-				/>
-				<span>{ifc().name || '?'}</span>
-			</div>
-			<div class="meta" style={{ 'font-family': 'var(--font-mono)' }}>
-				{(ifc().ports || ifc().device || '') + ' · ' + state()}
-			</div>
-			<div class="o-popover">
-				<dl>
-					<dt>{t('Role')}</dt>
-					<dd>{ifc().name || ''}</dd>
-				</dl>
-				<dl>
-					<dt>{t('Device')}</dt>
-					<dd style={{ 'font-family': 'var(--font-mono)' }}>{ifc().device || '—'}</dd>
-				</dl>
-				<dl>
-					<dt>{t('Bound eth')}</dt>
-					<dd style={{ 'font-family': 'var(--font-mono)' }}>{ifc().ports || ifc().device || '—'}</dd>
-				</dl>
-				<dl>
-					<dt>{t('Link')}</dt>
-					<dd>
-						<span class={up() ? 'colorG' : 'colorR'}>{state()}</span>
-					</dd>
-				</dl>
-				<dl>
-					<dt>{t('Protocol')}</dt>
-					<dd>{ifc().proto || '—'}</dd>
-				</dl>
-				<dl>
-					<dt>IP</dt>
-					<dd style={{ 'font-family': 'var(--font-mono)' }}>{ifc().ip || '—'}</dd>
-				</dl>
-			</div>
-		</li>
+		<tr>
+			<td>
+				<span class="o-if-name" title={up() ? t('Connected') : t('Disconnected')}>
+					<StatusDot tone={up() ? 'ok' : 'err'} />
+					{ifc().name || '?'}
+				</span>
+			</td>
+			<td>{ifc().proto || '—'}</td>
+			<td>{ifc().ip ? <span class="o-mono">{ifc().ip}</span> : '—'}</td>
+			<td>{ifc().ports || ifc().device || '—'}</td>
+		</tr>
 	);
 }

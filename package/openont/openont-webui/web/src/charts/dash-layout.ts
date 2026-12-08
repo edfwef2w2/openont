@@ -1,7 +1,6 @@
 // Port of openont/dash-layout.js: overview dashboard unit width
 // (--o-dash-unit), span packing of .o-col[data-span], chart box heights,
 // and the debounced repaint on resize.
-import { clamp } from './common';
 import { detectLayoutMode, type LayoutMode } from '~/shell/layout';
 
 export function directChartBoxes(card: Element | null): HTMLElement[] {
@@ -59,7 +58,7 @@ export function updateDashUnit(root: HTMLElement | null): DashUnit | null {
 
 	const packCapacity = mode === 'wide2x' ? 2 : 1;
 
-	root.style.maxWidth = U + 'px';
+	// Width and columns now come from the CSS grid (.o-dash-grid); only the mode classes are kept.
 	root.style.setProperty('--o-dash-unit', U + 'px');
 	root.style.setProperty('--o-pack-capacity', String(packCapacity));
 	root.classList.toggle('is-narrow', mode === 'narrow');
@@ -101,14 +100,14 @@ export function applySpanLayout(root: HTMLElement | null, mode: LayoutMode, pack
 	});
 }
 
-/** Equalise chart box heights across the cards of .o-charts-pair (pie vs. stacked rate boxes). */
+/**
+ * Fixed chart heights so the pie and the two stacked rate charts line up:
+ * pie = 2 × small + gap. Narrow layouts stack the cards, so they get shorter boxes.
+ */
 export function layoutChartBoxes(root: HTMLElement | null) {
 	if (!root) return;
-
-	const MIN_PIE = 200;
-	const MAX_PIE = 340;
-	const MIN_SM = 100;
-	const MAX_SM = 180;
+	const narrow = root.classList.contains('is-narrow') || root.clientWidth < 760;
+	const SM = narrow ? 112 : 128;
 	const GAP = 8;
 
 	const setH = (el: HTMLElement, px: number) => {
@@ -116,38 +115,11 @@ export function layoutChartBoxes(root: HTMLElement | null) {
 		if (el.style.height !== next) el.style.height = next;
 	};
 
-	const pair = root.querySelector('.o-charts-pair');
-	const cards = pair ? pair.querySelectorAll('.o-card') : root.querySelectorAll('.o-dash .o-card');
-	const groups: { boxes: HTMLElement[]; n: number; contentW: number }[] = [];
-
-	cards.forEach((card) => {
+	root.querySelectorAll('.o-charts-pair > *').forEach((card) => {
 		const boxes = directChartBoxes(card);
-		if (!boxes.length) return;
-		const cs = getComputedStyle(card);
-		const pl = parseFloat(cs.paddingLeft) || 0;
-		const pr = parseFloat(cs.paddingRight) || 0;
-		let contentW = Math.max(1, card.clientWidth - pl - pr);
-		if (boxes[0].clientWidth > 1) contentW = boxes[0].clientWidth;
-		groups.push({ boxes, n: boxes.length, contentW });
+		if (boxes.length === 1) setH(boxes[0], narrow ? 240 : SM * 2 + GAP);
+		else for (const b of boxes) setH(b, SM);
 	});
-
-	if (!groups.length) return;
-
-	let targetBody = 0;
-	for (const g of groups) {
-		let body: number;
-		if (g.n === 1) body = clamp(Math.round(g.contentW * 0.9), MIN_PIE, MAX_PIE);
-		else body = clamp(Math.round(g.contentW * 0.24), MIN_SM, MAX_SM) * g.n + GAP * (g.n - 1);
-		if (body > targetBody) targetBody = body;
-	}
-
-	for (const g of groups) {
-		if (g.n === 1) setH(g.boxes[0], targetBody);
-		else {
-			const hEach = Math.max(MIN_SM, Math.floor((targetBody - GAP * (g.n - 1)) / g.n));
-			for (const b of g.boxes) setH(b, hEach);
-		}
-	}
 }
 
 /**

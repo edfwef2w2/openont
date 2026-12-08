@@ -143,7 +143,7 @@ footer {
 }
 
 .cbi-tabmenu {
-	margin-bottom: 22px;
+	margin-bottom: 20px;
 }
 
 #tabmenu .tabs + .tabs {
@@ -278,6 +278,7 @@ footer {
 /* 4. Typography hierarchy */
 .cbi-map > h2,
 #view > h2,
+.o-crud-head-text h2,
 .oi-title,
 .o-page-title {
 	margin: 0 0 6px;
@@ -289,14 +290,32 @@ footer {
 	color: var(--bw-gray-900);
 }
 
-.cbi-map > h2:last-child,
-.oi-title {
+.cbi-map > h2:last-child {
 	margin-bottom: 20px;
+}
+
+/* Page head with right-side secondary actions (CbiMap actions=, AGENTS.md §3.1) */
+.o-page-head {
+	margin-bottom: 6px;
+}
+
+/* Shell-rendered page title above route tabs (DNS, Logs) */
+#tabmenu > .o-page-title {
+	margin-bottom: 12px;
+}
+
+/* Tabs are Compact controls (AGENTS.md §4.1): 28px inside a 4px well */
+#tabmenu .tabs > li > a,
+:root .cbi-tabmenu > li > a,
+.oi-tab {
+	min-height: 28px;
+	padding-top: 0;
+	padding-bottom: 0;
 }
 
 .cbi-map-descr,
 .o-page-descr {
-	margin: 0 0 22px;
+	margin: 0 0 20px;
 	font-size: 13px;
 	line-height: 1.55;
 	color: var(--bw-gray-500);
@@ -322,14 +341,12 @@ footer {
 	border-top: 1px solid var(--bw-gray-200);
 }
 
-/* Subordinate subsequent CrudTable blocks on multi-table pages */
-.o-crud-block + .o-crud-block .o-crud-head h2 {
-	font-size: 15px;
-	font-weight: 600;
-	color: var(--bw-gray-900);
-}
-
+/* Section level (AGENTS.md §1.2/§3.2): every section heading looks the same,
+   wherever it sits — including later CrudTable blocks on multi-table pages. */
 .cbi-section > h3,
+.o-section-bar > h3,
+.o-crud-head-text h3,
+.o-crud-block + .o-crud-block .o-crud-head h2,
 .oi-h,
 .o-section-title,
 .o-crud-subtitle {
@@ -338,12 +355,13 @@ footer {
 	font-size: 14px;
 	font-weight: 600;
 	line-height: 1.35;
-	color: var(--bw-gray-900);
+	letter-spacing: 0;
+	color: var(--bw-gray-700);
 }
 
 .cbi-section-descr {
-	margin: -6px 0 14px;
-	font-size: 12.5px;
+	margin: -4px 0 12px;
+	font-size: 12px;
 	line-height: 1.5;
 	color: var(--bw-gray-500);
 }
@@ -397,7 +415,7 @@ footer {
 
 .o-crud-edit {
 	margin-top: 16px !important;
-	padding: 18px 20px !important;
+	padding: 16px 20px !important;
 	background: var(--o-tint-well) !important;
 	border: 0 !important;
 	border-radius: var(--radius-md);
@@ -499,7 +517,7 @@ textarea {
 	padding: 8px 10px;
 	box-sizing: border-box;
 	font-family: var(--font-mono);
-	font-size: 12.5px;
+	font-size: 12px;
 	line-height: 1.5;
 	color: var(--bw-gray-900);
 	background: var(--bw-white);
@@ -585,7 +603,7 @@ input[readonly] {
 	border-radius: var(--radius-sm);
 	box-shadow: none;
 	font-family: var(--font-mono);
-	font-size: 12.5px;
+	font-size: 12px;
 	color: var(--bw-gray-700);
 	cursor: pointer;
 }
@@ -597,7 +615,7 @@ input[readonly] {
 
 .cbi-dynlist > .item::after {
 	content: "×";
-	font-size: 15px;
+	font-size: 14px;
 	color: var(--bw-gray-500);
 	margin-left: 8px;
 }
@@ -851,6 +869,28 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	box-shadow: none !important;
 }
 
+/* Add buttons carry their "+" as an icon, never in the label (AGENTS.md §6.2) */
+.cbi-button-add:not(.spinning)::before,
+.oi-tabs > .oi-tab.oi-tab-new::before {
+	--o-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+	content: "";
+	display: inline-block;
+	flex-shrink: 0;
+	width: 13px;
+	height: 13px;
+	background: currentColor;
+	-webkit-mask: var(--o-icon) center / contain no-repeat;
+	mask: var(--o-icon) center / contain no-repeat;
+}
+
+/* Password reveal: square Secondary icon button, detached from the input (§4.2/§5.2) */
+.control-group > .cbi-button {
+	flex: none;
+	width: 34px;
+	padding: 0;
+	border-radius: var(--radius-sm) !important;
+}
+
 /* Danger / destructive button — flat rose tint */
 .o-btn-danger,
 .cbi-button-negative,
@@ -902,7 +942,7 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	align-items: center;
 	justify-content: flex-start !important;
 	gap: 8px;
-	margin: 18px 0 0 !important;
+	margin: 20px 0 0 !important;
 	padding: 4px 0 0 164px !important;
 	background: transparent !important;
 	border: 0 !important;
@@ -1008,13 +1048,16 @@ html.is-layout-narrow .bw-theme-toggle-text {
 }
 
 .o-act-btn {
-	padding: 4px 10px;
+	display: inline-flex;
+	align-items: center;
+	height: 28px;
+	padding: 0 10px;
 	border: 0;
 	border-radius: var(--radius-sm);
 	background: transparent;
 	box-shadow: none;
 	font: inherit;
-	font-size: 12.5px;
+	font-size: 12px;
 	font-weight: 500;
 	color: var(--o-add-fg);
 	cursor: pointer;
@@ -1064,9 +1107,17 @@ html.is-layout-narrow .bw-theme-toggle-text {
 
 .cbi-empty,
 .tr.placeholder .td {
-	padding: 18px 0 !important;
+	padding: 16px 0 !important;
 	color: var(--bw-gray-500) !important;
 	font-style: normal !important;
+}
+
+/* Machine values only (IP / MAC / CIDR / domain / hash / log text), never mixed with CJK (AGENTS.md §1.4) */
+.o-mono,
+.oi-mono {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
 }
 
 /* 10. High-Craft Reusable Layout Patterns (Status Grids, Action Rows, Log Viewer) */
@@ -1091,7 +1142,7 @@ html.is-layout-narrow .bw-theme-toggle-text {
 }
 
 .o-kv-val {
-	font-size: 15px;
+	font-size: 14px;
 	font-weight: 600;
 	color: var(--bw-gray-900);
 	font-variant-numeric: tabular-nums;
@@ -1101,7 +1152,7 @@ html.is-layout-narrow .bw-theme-toggle-text {
 }
 
 .o-kv-sub {
-	font-size: 11.5px;
+	font-size: 12px;
 	color: var(--bw-gray-500);
 	margin-top: 3px;
 }
@@ -1149,7 +1200,7 @@ html.is-layout-narrow .bw-theme-toggle-text {
 }
 
 .o-action-desc {
-	font-size: 12.5px;
+	font-size: 12px;
 	color: var(--bw-gray-500);
 	line-height: 1.5;
 	margin: 0;
@@ -1193,7 +1244,7 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	font-size: 12.5px;
+	font-size: 12px;
 	font-weight: 500;
 }
 
@@ -1223,13 +1274,7 @@ html.is-layout-narrow .bw-theme-toggle-text {
 }
 
 .cbi-map > h2 + .o-action-list {
-	margin-top: 18px;
-}
-
-.o-log-toolbar .btn {
-	height: 32px;
-	padding: 0 11px;
-	font-size: 12.5px;
+	margin-top: 20px;
 }
 
 .alert-message.danger,
@@ -1255,31 +1300,192 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	box-shadow: none;
 }
 
-/* 11. Overview Operate Card & Surface Refinements */
-.o-overview .o-card {
-	border-radius: var(--radius-md);
-	box-shadow: none;
-	padding: 16px 18px;
+/* 11. Overview — page anatomy as everywhere else (§3.1), plus one clear hierarchy:
+     Tier 1  .o-hero         the page's single L1 card: WAN state + live rates (Metric 22px)
+     Tier 2  rate charts     full-width wells right under it
+     Tier 3  detail          interfaces + app traffic, Body/Caption only, no fills
+   Colour is a signal, never decoration: green/rose only for link state, orange/blue
+   only for the upload/download series (key swatch + chart), everything else neutral. */
+.o-ov {
+	container-type: inline-size;
 }
 
-.o-overview .o-card:not(.o-profile) {
+.o-title-note {
+	margin-left: 8px;
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--bw-gray-500);
+}
+
+/* System meters: neutral until a value gets high */
+.o-sys-meters {
+	display: inline-flex;
+	align-items: center;
+	gap: 20px;
+	font-size: 12px;
+	color: var(--bw-gray-500);
+	font-variant-numeric: tabular-nums;
+}
+
+.o-meter {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.o-meter strong {
+	min-width: 32px;
+	font-weight: 600;
+	color: var(--bw-gray-700);
+	text-align: right;
+}
+
+.o-meter-bar {
+	position: relative;
+	width: 64px;
+	height: 4px;
+	border-radius: 999px;
+	background: var(--o-tint-2);
+	overflow: hidden;
+}
+
+.o-meter-bar > span {
+	position: absolute;
+	inset: 0 auto 0 0;
+	border-radius: inherit;
+	background: var(--bw-gray-500);
+	transition: width var(--dur-fast) var(--ease-out);
+}
+
+.o-meter-bar > span.hot {
+	background: var(--bw-warn);
+}
+
+/* Tier 1 — hero card (L1: surface + border + shadow, status accent on the left) */
+.o-hero {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+	margin: 0 0 28px;
+	background: var(--bw-white);
 	border: 1px solid var(--bw-gray-200);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-sm);
+	overflow: hidden;
 }
 
-.o-overview .o-stat-grid .num,
-.o-overview .o-if-summary .num {
+.o-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 3px;
+	background: var(--bw-success);
+}
+
+.o-hero.is-down::before {
+	background: var(--bw-danger);
+}
+
+.o-hero-cell {
+	min-width: 0;
+	padding: 20px 24px;
+}
+
+.o-hero-cell + .o-hero-cell {
+	border-left: 1px solid var(--bw-gray-200);
+}
+
+.o-hero-lbl {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 8px;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--bw-gray-500);
+}
+
+.o-hero-state {
+	display: flex;
+	align-items: center;
+	gap: 10px;
 	font-size: 22px;
 	font-weight: 600;
-	color: var(--bw-gray-900);
+	line-height: 1.2;
+	color: var(--bw-success);
 }
 
-.o-if-list li,
-.o-if-list li.up,
-.o-if-list li.down,
-.o-overview .o-if-list li.up,
-.o-overview .o-if-list li.down {
-	background: var(--o-tint-well);
-	border: 0;
+.o-hero-state .oi-dot {
+	width: 10px;
+	height: 10px;
+	box-shadow: 0 0 0 4px var(--bw-success-bg);
+}
+
+.o-hero.is-down .o-hero-state {
+	color: var(--bw-danger);
+}
+
+.o-hero.is-down .o-hero-state .oi-dot {
+	box-shadow: 0 0 0 4px var(--bw-danger-bg);
+}
+
+.o-hero-sub {
+	margin-top: 8px;
+	font-size: 12px;
+	color: var(--bw-gray-500);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.o-hero-num {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--bw-gray-900);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.o-hero-unit {
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--bw-gray-500);
+}
+
+/* Series key swatch — the only place the rate colours appear outside the charts */
+.o-key {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 2px;
+	background: var(--bw-gray-300);
+}
+
+.o-rate-line.up .o-key { background: var(--bw-warn); }
+.o-rate-line.down .o-key { background: var(--bw-blue-500); }
+
+/* Tier 2 — rate charts side by side, full width (first section: no divider above the hero) */
+.o-ov .o-hero + .cbi-section {
+	margin-top: 0;
+	padding-top: 0;
+	border-top: 0;
+}
+
+.o-rate-pair {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.o-ov .o-rate-pair .o-chart-box.sm,
+.o-ov .o-rate-pair .o-chart-box.sm + .o-chart-box.sm {
+	height: 168px;
+	margin: 0;
 }
 
 .o-chart-box,
@@ -1289,14 +1495,121 @@ html.is-layout-narrow .bw-theme-toggle-text {
 	border-radius: var(--radius-md);
 }
 
-/* Dark mode overrides for unified components */
-:root[data-darkmode="true"] .o-overview .o-stat-grid .num,
-:root[data-theme="dark"] .o-overview .o-stat-grid .num,
-:root[data-darkmode="true"] .o-overview .o-if-summary .num,
-:root[data-theme="dark"] .o-overview .o-if-summary .num {
-	color: var(--bw-gray-900) !important;
+/* Tier 3 — quiet detail: interfaces (7) | app traffic (5) */
+.o-ov-detail {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	gap: 32px;
 }
 
+.o-ov-col {
+	min-width: 0;
+}
+
+.o-ov-col > .o-section-bar {
+	margin-bottom: 12px;
+}
+
+.o-ov-col > .o-section-bar > h3,
+.o-ov-col > h3 {
+	margin: 0 0 12px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--bw-gray-700);
+}
+
+.o-ov-col > .o-section-bar > h3 {
+	margin: 0;
+}
+
+.o-inline-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin: 0 0 8px;
+}
+
+.o-inline-stats > div {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+}
+
+.o-inline-stats dt {
+	font-size: 12px;
+	color: var(--bw-gray-500);
+}
+
+.o-inline-stats dd {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--bw-gray-900);
+	font-variant-numeric: tabular-nums;
+}
+
+.o-ov .oi-table td {
+	white-space: nowrap;
+}
+
+.o-if-name {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 500;
+	color: var(--bw-gray-900);
+}
+
+.o-ov .o-pie-box {
+	height: 240px;
+	min-height: 0;
+}
+
+.o-select-compact {
+	height: 28px !important;
+	padding: 0 8px !important;
+	font-size: 12px !important;
+}
+
+@container (max-width: 760px) {
+	.o-ov-detail {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 28px;
+	}
+}
+
+@container (max-width: 640px) {
+	.o-hero {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.o-hero-status {
+		grid-column: span 2;
+		border-bottom: 1px solid var(--bw-gray-200);
+	}
+	.o-hero-cell + .o-hero-cell {
+		border-left: 0;
+	}
+	.o-hero-cell.down {
+		border-left: 1px solid var(--bw-gray-200);
+	}
+	.o-hero-cell {
+		padding: 16px 20px;
+	}
+	.o-rate-pair {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container (max-width: 420px) {
+	.o-sys-meters {
+		gap: 12px;
+	}
+	.o-meter-bar {
+		display: none;
+	}
+}
+
+/* Dark mode overrides for unified components */
 :root[data-darkmode="true"] .o-popover,
 :root[data-theme="dark"] .o-popover {
 	background: var(--bw-white);

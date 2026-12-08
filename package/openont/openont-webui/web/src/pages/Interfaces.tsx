@@ -402,10 +402,10 @@ function PortsTable(props: { data: IfaceStatus; onRole: (name: string) => void }
 						const up = l.link === 'up';
 						return (
 							<tr>
-								<td class="oi-mono">{p.netdev}</td>
+								<td>{p.netdev}</td>
 								<td>
 									<Show when={p.role} fallback={<span class="oi-faint">—</span>}>
-										<button type="button" class="oi-link-btn oi-mono" onClick={() => props.onRole(p.role!)}>
+										<button type="button" class="oi-link-btn" onClick={() => props.onRole(p.role!)}>
 											{p.role}
 										</button>
 									</Show>
@@ -482,6 +482,7 @@ export default function Interfaces(): JSX.Element {
 				return (
 					<div class="oi-page">
 						<h2 class="oi-title">{t('Interfaces')}</h2>
+						<p class="o-page-descr">{t('Assign physical ports to WAN and LAN interfaces and set their addressing.')}</p>
 
 						<section class="oi-section">
 							<h3 class="oi-h">{t('Physical ports')}</h3>
@@ -506,7 +507,7 @@ export default function Interfaces(): JSX.Element {
 									)}
 								</For>
 								<button type="button" class="oi-tab oi-tab-new" {...tabProps(NEW)}>
-									+ {t('New interface')}
+									{t('Add')}
 								</button>
 							</div>
 

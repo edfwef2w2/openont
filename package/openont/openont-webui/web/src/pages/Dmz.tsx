@@ -17,15 +17,15 @@ const load = (): Promise<NatItem[]> =>
 
 const s = (v: unknown) => (v == null ? '' : String(v));
 
-const MONO = { 'font-family': 'var(--font-mono)', 'font-size': '12.5px', 'font-variant-numeric': 'tabular-nums' } as const;
+const NUM = { 'font-variant-numeric': 'tabular-nums' } as const;
+const MONO = { 'font-family': 'var(--font-mono)', 'font-size': '12px', 'font-variant-numeric': 'tabular-nums' } as const;
 const TAG = {
 	display: 'inline-block',
 	padding: '1px 6px',
-	'border-radius': '4px',
+	'border-radius': 'var(--radius-sm)',
 	background: 'var(--bw-gray-100)',
 	border: '1px solid var(--bw-gray-200)',
-	'font-family': 'var(--font-mono)',
-	'font-size': '11.5px',
+	'font-size': '12px',
 	'font-weight': '500',
 	color: 'var(--bw-gray-700)'
 } as const;
@@ -52,7 +52,7 @@ function StatePill(props: { on: boolean }) {
 
 function wanCell(v: unknown) {
 	if (!v || v === 'all') return <span style={{ color: 'var(--bw-gray-500)' }}>{t('All WAN')}</span>;
-	return <span style={MONO}>{s(v)}</span>;
+	return <span>{s(v)}</span>;
 }
 
 export default function Dmz() {
@@ -90,7 +90,7 @@ export default function Dmz() {
 						{
 							key: 'excl_port',
 							label: t('Exclude ports'),
-							format: (row) => (row.excl_port ? <span style={MONO}>{row.excl_port}</span> : null)
+							format: (row) => (row.excl_port ? <span style={NUM}>{row.excl_port}</span> : null)
 						},
 						{
 							key: 'name',

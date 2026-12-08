@@ -3,7 +3,11 @@
 export { fmtRate, fmtBytes, rateParts, fmtClock } from '~/lib/format';
 import { fmtRate } from '~/lib/format';
 
-export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+/** The page's own UI font stack (--font-ui), so canvas text matches the HTML around it. */
+export function uiFont(): string {
+	const v = getComputedStyle(document.documentElement).getPropertyValue('--font-ui').trim();
+	return v || 'system-ui, sans-serif';
+}
 
 /** A CSS custom property from :root (theme.css --bw-*), or the fallback. */
 export function themeColor(name: string, fallback: string): string {
@@ -60,7 +64,7 @@ export function ratePads(w: number, ctx: CanvasRenderingContext2D | null, tickLa
 
 	if (ctx && tickLabels && tickLabels.length) {
 		ctx.save();
-		ctx.font = '11px ' + FONT;
+		ctx.font = '12px ' + uiFont();
 		let maxW = 0;
 		for (const l of tickLabels) {
 			const mw = ctx.measureText(String(l)).width;

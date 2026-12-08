@@ -156,7 +156,7 @@ function LeasesSection(props: { leases: Lease[]; statics: StaticLease[]; reload:
 								<td>{l.hostname || <span class="oi-faint">—</span>}</td>
 								<td class="oi-mono">{l.ip}</td>
 								<td class="oi-mono oi-faint">{l.mac}</td>
-								<td class="oi-mono">{l.role || <span class="oi-faint">—</span>}</td>
+								<td>{l.role || <span class="oi-faint">—</span>}</td>
 								<td class="oi-num">{fmtRemain(l.remaining)}</td>
 								<td class="o-crud-td-act">
 									{l.static || known[String(l.mac).toLowerCase()] ? (
@@ -208,6 +208,7 @@ export default function Dhcp(): JSX.Element {
 				return (
 					<div class="oi-page">
 						<h2 class="oi-title">{t('DHCP')}</h2>
+						<p class="o-page-descr">{t('Hand out addresses on each LAN and reserve fixed addresses for known devices.')}</p>
 
 						<section class="oi-section">
 							<h3 class="oi-h">{t('Address pools')}</h3>
@@ -250,7 +251,7 @@ export default function Dhcp(): JSX.Element {
 									{ key: 'name', label: t('Hostname') },
 									{ key: 'mac', label: 'MAC', format: (r) => <span class="oi-mono">{r.mac}</span> },
 									{ key: 'ip', label: 'IPv4', format: (r) => <span class="oi-mono">{r.ip}</span> },
-									{ key: 'role', label: t('Interface'), format: (r) => (r.role ? <span class="oi-mono">{r.role}</span> : '') }
+									{ key: 'role', label: t('Interface'), format: (r) => (r.role ? <span>{r.role}</span> : '') }
 								]}
 								fields={[
 									{

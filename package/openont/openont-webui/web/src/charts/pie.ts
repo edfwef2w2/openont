@@ -1,7 +1,7 @@
 // Port of openont/chart-pie.js: app-traffic donut with legend on #o-pie-canvas.
 import { t } from '~/i18n';
-import { FONT, fitCanvas, fmtBytes, themeColor } from './common';
-import { bucketColors, bucketKeys } from './buckets';
+import { uiFont, fitCanvas, fmtBytes, themeColor } from './common';
+import { bucketColors, bucketOrder } from './buckets';
 import type { ChartState } from './state';
 
 /** Translated label for a DPI bucket name. */
@@ -34,7 +34,7 @@ export function drawPie(view: ChartState, apps: Record<string, number> | null | 
 	const colors = bucketColors();
 
 	const parts: { key: string; label: string; value: number; color: string }[] = [];
-	for (const k of bucketKeys()) {
+	for (const k of bucketOrder()) {
 		const v = Number((apps && apps[k]) || 0);
 		if (v > 0) parts.push({ key: k, label: appLabel(k), value: v, color: colors[k] || '#999' });
 	}
@@ -42,7 +42,7 @@ export function drawPie(view: ChartState, apps: Record<string, number> | null | 
 	const total = parts.reduce((s, p) => s + p.value, 0);
 	if (total <= 0) {
 		ctx.fillStyle = muted;
-		ctx.font = '13px ' + FONT;
+		ctx.font = '13px ' + uiFont();
 		ctx.textAlign = 'center';
 		ctx.textBaseline = 'middle';
 		ctx.fillText(t('No data yet (sampling)'), w / 2, h / 2);
@@ -53,7 +53,7 @@ export function drawPie(view: ChartState, apps: Record<string, number> | null | 
 	const cx = sideLegend ? w * 0.29 : w * 0.5;
 	const cy = sideLegend ? h / 2 : h * 0.42;
 	const r = Math.min(sideLegend ? w * 0.26 : w * 0.42, sideLegend ? h * 0.42 : h * 0.32) * 0.92;
-	const rInner = r * 0.58;
+	const rInner = r * 0.64;
 	let a0 = -Math.PI / 2;
 
 	for (const p of parts) {
@@ -69,13 +69,28 @@ export function drawPie(view: ChartState, apps: Record<string, number> | null | 
 		a0 = a1;
 	}
 
+	// 2px gap between neighbouring slices, cut through to whatever is behind the canvas.
+	if (parts.length > 1) {
+		ctx.save();
+		ctx.globalCompositeOperation = 'destination-out';
+		ctx.lineWidth = 2;
+		ctx.lineCap = 'butt';
+		for (const sl of view.pieSlices) {
+			ctx.beginPath();
+			ctx.moveTo(cx + Math.cos(sl.a0) * (rInner - 1), cy + Math.sin(sl.a0) * (rInner - 1));
+			ctx.lineTo(cx + Math.cos(sl.a0) * (r + 1), cy + Math.sin(sl.a0) * (r + 1));
+			ctx.stroke();
+		}
+		ctx.restore();
+	}
+
 	ctx.fillStyle = text;
-	ctx.font = '600 12px ' + FONT;
+	ctx.font = '600 12px ' + uiFont();
 	ctx.textAlign = 'center';
 	ctx.textBaseline = 'middle';
 	ctx.fillText(fmtBytes(total), cx, cy - 7);
 	ctx.fillStyle = muted;
-	ctx.font = '11px ' + FONT;
+	ctx.font = '12px ' + uiFont();
 	ctx.fillText(t('Total'), cx, cy + 10);
 
 	const rowH = 20;
@@ -93,7 +108,7 @@ export function drawPie(view: ChartState, apps: Record<string, number> | null | 
 	}
 	ctx.textAlign = 'left';
 	ctx.textBaseline = 'middle';
-	ctx.font = '12px ' + FONT;
+	ctx.font = '12px ' + uiFont();
 	parts.forEach((p, i) => {
 		const y = ly + i * rowH;
 		if (y > h - 6) return;

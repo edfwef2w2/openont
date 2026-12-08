@@ -178,7 +178,6 @@ export default function System() {
 													readOnly
 													value={fmtLocal(clock()) || '—'}
 													style={{
-														'font-family': 'var(--font-mono)',
 														'font-variant-numeric': 'tabular-nums',
 														width: 'auto',
 														'min-width': '184px',

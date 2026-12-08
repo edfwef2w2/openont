@@ -125,7 +125,7 @@ function Page(props: { initial: OffloadState }): JSX.Element {
 
 					<div class="o-kv-item">
 						<div class="o-kv-label">{t('Architecture')}</div>
-						<div class="o-kv-val oi-mono">{state().arch || '—'}</div>
+						<div class="o-kv-val">{state().arch || '—'}</div>
 					</div>
 				</div>
 

@@ -21,15 +21,15 @@ const load = (): Promise<Data> =>
 
 const s = (v: unknown) => (v == null ? '' : String(v));
 
-const MONO = { 'font-family': 'var(--font-mono)', 'font-size': '12.5px', 'font-variant-numeric': 'tabular-nums' } as const;
+const NUM = { 'font-variant-numeric': 'tabular-nums' } as const;
+const MONO = { 'font-family': 'var(--font-mono)', 'font-size': '12px', 'font-variant-numeric': 'tabular-nums' } as const;
 const TAG = {
 	display: 'inline-block',
 	padding: '1px 6px',
-	'border-radius': '4px',
+	'border-radius': 'var(--radius-sm)',
 	background: 'var(--bw-gray-100)',
 	border: '1px solid var(--bw-gray-200)',
-	'font-family': 'var(--font-mono)',
-	'font-size': '11.5px',
+	'font-size': '12px',
 	'font-weight': '500',
 	color: 'var(--bw-gray-700)'
 } as const;
@@ -62,12 +62,12 @@ function StatePill(props: { on: boolean }) {
 
 function wanCell(v: unknown) {
 	if (!v || v === 'all') return <span style={{ color: 'var(--bw-gray-500)' }}>{t('All WAN')}</span>;
-	return <span style={MONO}>{s(v)}</span>;
+	return <span>{s(v)}</span>;
 }
 
 function groupCell(id: string, groups: IpGroup[]) {
 	if (!id) return <span style={{ color: 'var(--bw-gray-500)' }}>{t('Any')}</span>;
-	return groups.find((g) => g.id === id)?.name ?? <span style={MONO}>{id}</span>;
+	return groups.find((g) => g.id === id)?.name ?? <span>{id}</span>;
 }
 
 /** Aligned member preview and link beneath the Allow-access IP select. */
@@ -132,7 +132,7 @@ export default function PortMap() {
 						{
 							key: 'dest_port',
 							label: t('Internal port'),
-							format: (row) => (row.dest_port ? <span style={MONO}>{row.dest_port}</span> : null)
+							format: (row) => (row.dest_port ? <span style={NUM}>{row.dest_port}</span> : null)
 						},
 						{
 							key: 'proto',
@@ -147,7 +147,7 @@ export default function PortMap() {
 						{
 							key: 'src_dport',
 							label: t('External port'),
-							format: (row) => (row.src_dport ? <span style={MONO}>{row.src_dport}</span> : null)
+							format: (row) => (row.src_dport ? <span style={NUM}>{row.src_dport}</span> : null)
 						},
 						{
 							key: 'src_group',

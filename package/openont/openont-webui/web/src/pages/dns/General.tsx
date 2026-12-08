@@ -167,7 +167,7 @@ export default function General(): JSX.Element {
 									{st.lan_ip || '—'}
 								</div>
 								<div class="o-kv-sub">
-									{t('Listen port')}: <span style={{ 'font-family': 'var(--font-mono)' }}>{st.port || 53}</span>
+									{t('Listen port')}: <span style={{ 'font-variant-numeric': 'tabular-nums' }}>{st.port || 53}</span>
 								</div>
 							</div>
 							<div class="o-kv-item">
@@ -200,7 +200,6 @@ export default function General(): JSX.Element {
 										id="dns-port"
 										type="number"
 										class="cbi-input-text"
-										style={{ 'font-family': 'var(--font-mono)' }}
 										value={String(st.port || 53)}
 										ref={port}
 									/>

@@ -9,11 +9,25 @@ type Children = { children?: JSX.Element };
 // --- map / section / value -----------------------------------------------------
 
 /** form.Map: `div.cbi-map > h2[name=content] + div.cbi-map-descr`, then sections. */
-export function CbiMap(props: { title?: JSX.Element; descr?: JSX.Element; id?: string } & Children) {
+export function CbiMap(
+	props: { title?: JSX.Element; descr?: JSX.Element; id?: string; actions?: JSX.Element } & Children
+) {
 	return (
 		<div class="cbi-map" id={props.id}>
-			<Show when={props.title}>
-				<h2 {...{ name: 'content' }}>{props.title}</h2>
+			<Show
+				when={props.actions}
+				fallback={
+					<Show when={props.title}>
+						<h2 {...{ name: 'content' }}>{props.title}</h2>
+					</Show>
+				}
+			>
+				<div class="o-section-bar o-page-head">
+					<h2 class="o-page-title" {...{ name: 'content' }}>
+						{props.title}
+					</h2>
+					<div class="o-action-btns">{props.actions}</div>
+				</div>
 			</Show>
 			<Show when={props.descr}>
 				<div class="cbi-map-descr">{props.descr}</div>

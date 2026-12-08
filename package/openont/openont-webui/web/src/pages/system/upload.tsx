@@ -74,9 +74,8 @@ export function uploadModal(path: string): Promise<File | null> {
 								overflow: 'hidden',
 								'text-overflow': 'ellipsis',
 								'white-space': 'nowrap',
-								'font-size': '12.5px',
-								color: file() ? 'var(--bw-gray-700)' : 'var(--bw-gray-500)',
-								'font-family': file() ? 'var(--font-mono)' : 'inherit'
+								'font-size': '12px',
+								color: file() ? 'var(--bw-gray-700)' : 'var(--bw-gray-500)'
 							}}
 						>
 							<Show when={file()} fallback={<span>{t('No file selected.')}</span>}>
@@ -95,7 +94,6 @@ export function uploadModal(path: string): Promise<File | null> {
 									display: 'flex',
 									'justify-content': 'flex-end',
 									'margin-bottom': '6px',
-									'font-family': 'var(--font-mono)',
 									'font-variant-numeric': 'tabular-nums',
 									'font-size': '12px',
 									color: 'var(--bw-gray-500)'
@@ -134,7 +132,7 @@ export function uploadModal(path: string): Promise<File | null> {
 								border: '1px solid rgba(225, 29, 72, 0.3)',
 								'border-radius': 'var(--radius-sm)',
 								color: 'var(--bw-danger)',
-								'font-size': '12.5px',
+								'font-size': '12px',
 								'line-height': '1.5'
 							}}
 						>
@@ -146,7 +144,7 @@ export function uploadModal(path: string): Promise<File | null> {
 							display: 'flex',
 							'justify-content': 'flex-end',
 							gap: '8px',
-							'margin-top': '18px',
+							'margin-top': '20px',
 							'padding-top': '14px',
 							'border-top': '1px solid var(--bw-gray-200)'
 						}}

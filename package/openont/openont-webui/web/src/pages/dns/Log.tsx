@@ -7,15 +7,14 @@ import { usePoll } from '~/lib/poll';
 import { notifyError } from '~/ui/notify';
 import { View, useView } from '../network/view';
 
-const MONO = { 'font-family': 'var(--font-mono)', 'font-size': '12.5px' } as const;
+const MONO = { 'font-family': 'var(--font-mono)', 'font-size': '12px' } as const;
 const TAG = {
 	display: 'inline-block',
 	padding: '1px 6px',
-	'border-radius': '4px',
+	'border-radius': 'var(--radius-sm)',
 	background: 'var(--bw-gray-100)',
 	border: '1px solid var(--bw-gray-200)',
-	'font-family': 'var(--font-mono)',
-	'font-size': '11.5px',
+	'font-size': '12px',
 	'font-weight': '500',
 	color: 'var(--bw-gray-700)'
 } as const;
@@ -253,7 +252,6 @@ function Page(props: { initial: DnsLogItem[] }): JSX.Element {
 											<td
 												title={ts.full}
 												style={{
-													...MONO,
 													'font-variant-numeric': 'tabular-nums',
 													'white-space': 'nowrap',
 													color: 'var(--bw-gray-500)'
@@ -273,7 +271,6 @@ function Page(props: { initial: DnsLogItem[] }): JSX.Element {
 											</td>
 											<td
 												style={{
-													...MONO,
 													'font-variant-numeric': 'tabular-nums',
 													'white-space': 'nowrap',
 													color: 'var(--bw-gray-500)'

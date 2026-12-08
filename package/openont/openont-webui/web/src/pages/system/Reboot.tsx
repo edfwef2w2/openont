@@ -26,11 +26,11 @@ export default function Reboot() {
 	};
 
 	return (
-		<CbiMap title={t('Reboot')}>
-			<div class="o-action-list" style={{ 'margin-top': '18px' }}>
+		<CbiMap title={t('Reboot')} descr={t('Restart the device to apply low-level changes or recover from a fault.')}>
+			<div class="o-action-list">
 				<div class="o-action-row">
 					<div class="o-action-info">
-						<div class="o-action-title">{t('Reboot')}</div>
+						<div class="o-action-title">{t('Reboot device')}</div>
 						<p class="o-action-desc">{t('Reboots the operating system of your device')}</p>
 					</div>
 					<div class="o-action-btns">

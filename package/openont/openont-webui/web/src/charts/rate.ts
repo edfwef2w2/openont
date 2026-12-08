@@ -1,7 +1,7 @@
 // Port of openont/chart-rate.js: upload / download area charts on
 // #o-rate-up-canvas and #o-rate-down-canvas, sharing one left pad.
 import { t } from '~/i18n';
-import { FONT, fitCanvas, rateAxisTicks, ratePads, themeColor, type Pads } from './common';
+import { uiFont, fitCanvas, rateAxisTicks, ratePads, themeColor, type Pads } from './common';
 import type { ChartState, RatePoint } from './state';
 
 export const RATE_UP_ID = 'o-rate-up-canvas';
@@ -70,7 +70,7 @@ export function drawLine(
 	ctx.strokeStyle = grid;
 	ctx.lineWidth = 1;
 	ctx.fillStyle = muted;
-	ctx.font = '11px ' + FONT;
+	ctx.font = '12px ' + uiFont();
 	ctx.textAlign = 'right';
 	ctx.textBaseline = 'middle';
 
@@ -153,7 +153,7 @@ export function drawLine(
 	ctx.fillStyle = color;
 	ctx.textAlign = 'left';
 	ctx.textBaseline = 'alphabetic';
-	ctx.font = '600 11px ' + FONT;
+	ctx.font = '600 12px ' + uiFont();
 	ctx.fillText(label, padL + 4, padT + 12);
 }
 

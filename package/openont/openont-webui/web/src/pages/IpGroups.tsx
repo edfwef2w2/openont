@@ -17,7 +17,7 @@ const load = (): Promise<IpGroup[]> =>
 
 const s = (v: unknown) => (v == null ? '' : String(v));
 
-const MONO = { 'font-family': 'var(--font-mono)', 'font-size': '12.5px', 'font-variant-numeric': 'tabular-nums' } as const;
+const MONO = { 'font-family': 'var(--font-mono)', 'font-size': '12px', 'font-variant-numeric': 'tabular-nums' } as const;
 
 export default function IpGroups() {
 	const [data, { refetch }] = createResource(load);
@@ -35,7 +35,7 @@ export default function IpGroups() {
 						{
 							key: 'id',
 							label: 'ID',
-							format: (row) => (row.id ? <span style={MONO}>{row.id}</span> : null)
+							format: (row) => (row.id ? <span>{row.id}</span> : null)
 						},
 						{
 							key: 'name',

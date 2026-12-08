@@ -18,7 +18,7 @@ const DOT_COLOR: Record<Tone, string> = {
 	off: 'var(--bw-gray-300)'
 };
 
-const MONO = { 'font-family': 'var(--font-mono)', 'font-size': '12.5px' } as const;
+const MONO = { 'font-family': 'var(--font-mono)', 'font-size': '12px' } as const;
 
 const load = (): Promise<AccelData> => rpc.pageDns().then((d) => d?.accel ?? ({} as AccelData));
 const s = (v: unknown) => (v == null ? '' : String(v));

@@ -210,7 +210,7 @@ export default function Sqm() {
 									<div class="oi-panel-head">
 										<StatusDot tone={hasErr(q) ? 'err' : q.enabled === '1' ? 'ok' : 'off'} />
 										<span>{q.enabled === '1' ? t('Enabled') : t('Disabled')}</span>
-										<span class="oi-status-text oi-mono">{q.interface || '—'}</span>
+										<span class="oi-status-text">{q.interface || '—'}</span>
 										<span class="oi-status-text oi-num">
 											{q.qdisc} · {q.download || '0'} / {q.upload || '0'} kbit/s
 										</span>

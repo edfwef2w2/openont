@@ -335,7 +335,7 @@ export function CrudTable<R extends Row, C = Record<string, any>>(props: CrudTab
 					</Show>
 					<Show when={tb().add !== false}>
 						<button type="button" class="cbi-button cbi-button-add" onClick={() => showEdit(null)}>
-							+ {t('Add')}
+							{t('Add')}
 						</button>
 					</Show>
 				</div>

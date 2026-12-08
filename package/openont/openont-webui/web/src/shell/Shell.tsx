@@ -147,9 +147,18 @@ function TabMenu(props: { path: string[] }) {
 		}
 		return out;
 	});
+	// AGENTS.md §3.1: tabbed routes get their page title (= menu label) from the shell.
+	const title = createMemo(() => {
+		if (props.path.length < 3) return undefined;
+		const nodes = resolve(props.path.slice(0, 3));
+		return nodes.length === 2 ? nodes[1].title : undefined;
+	});
 
 	return (
 		<div id="tabmenu" style={levels().length ? undefined : { display: 'none' }}>
+			<Show when={levels().length > 0 && title()}>
+				{(tt) => <h2 class="o-page-title">{t(tt())}</h2>}
+			</Show>
 			<For each={levels()}>
 				{(lv) => (
 					<ul class="tabs">

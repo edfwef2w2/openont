@@ -23,7 +23,7 @@ const modalFooterStyle = {
 	display: 'flex',
 	'justify-content': 'flex-end',
 	gap: '8px',
-	'margin-top': '18px',
+	'margin-top': '20px',
 	'padding-top': '14px',
 	'border-top': '1px solid var(--bw-gray-200)'
 } as const;
@@ -37,8 +37,8 @@ const metaBoxStyle = {
 	background: 'var(--bw-gray-50)',
 	border: '1px solid var(--bw-gray-200)',
 	'border-radius': 'var(--radius-sm)',
-	'font-family': 'var(--font-mono)',
 	'font-size': '12px',
+	'font-variant-numeric': 'tabular-nums',
 	'line-height': '1.5',
 	color: 'var(--bw-gray-700)',
 	'word-break': 'break-all'
@@ -164,7 +164,7 @@ export default function Flash() {
 			const r = await sysApi.sysBackupList();
 			showModal(t('Backup file list'), () => (
 				<>
-					<p style={{ margin: '0 0 12px', color: 'var(--bw-gray-500)', 'font-size': '12.5px', 'line-height': '1.5' }}>
+					<p style={{ margin: '0 0 12px', color: 'var(--bw-gray-500)', 'font-size': '12px', 'line-height': '1.5' }}>
 						{t(
 							'Below is the determined list of files to backup. It consists of changed configuration files marked by opkg, essential base files and the user defined backup patterns.'
 						)}
@@ -198,12 +198,15 @@ export default function Flash() {
 	const restoreResetDesc = () =>
 		splitTwoSentences(
 			t(
-				'To restore configuration files, you can upload a previously generated backup archive here. To reset the firmware to its initial state, click "Perform reset" (only possible with squashfs images).'
+				'To restore configuration files, you can upload a previously generated backup archive here. To reset the firmware to its initial state, click "Reset to defaults" (only possible with squashfs images).'
 			)
 		);
 
 	return (
-		<CbiMap title={t('Flash operations')}>
+		<CbiMap
+			title={t('Backup / Flash Firmware')}
+			descr={t('Back up or restore the configuration, reset to defaults, or upgrade the firmware.')}
+		>
 			<CbiTabs
 				tabs={[
 					{
@@ -330,7 +333,7 @@ function flashConfirm(c: UpgradeCheck): Promise<boolean | null> {
 								border: '1px solid rgba(225, 29, 72, 0.3)',
 								'border-radius': 'var(--radius-sm)',
 								color: 'var(--bw-danger)',
-								'font-size': '12.5px',
+								'font-size': '12px',
 								'line-height': '1.5'
 							}}
 						>

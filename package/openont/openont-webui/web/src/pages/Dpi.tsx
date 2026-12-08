@@ -37,7 +37,6 @@ function BoolCell(props: { on: boolean; warnOff?: boolean }) {
 }
 
 const monoNum = {
-	'font-family': 'var(--font-mono)',
 	'font-variant-numeric': 'tabular-nums'
 } as const;
 
@@ -108,7 +107,7 @@ export default function Dpi() {
 										<StatusDot ok={!!d().dpi_running} warn />
 										<span>{d().dpi_running ? t('Running') : t('Off')}</span>
 									</div>
-									<div class="o-kv-sub" style={{ 'font-family': 'var(--font-mono)' }}>
+									<div class="o-kv-sub">
 										{engineMeta()}
 									</div>
 								</div>
@@ -155,12 +154,12 @@ export default function Dpi() {
 									</thead>
 									<tbody>
 										{row(t('DPI engine'), () => (
-											<span style={{ 'font-family': 'var(--font-mono)' }}>{d().engine || d().classifier || '—'}</span>
+											<span>{d().engine || d().classifier || '—'}</span>
 										))}
 										{row(t('DPI binary installed'), () => <BoolCell on={!!d().binary_present} warnOff />)}
 										{row(t('DPI running'), () => <BoolCell on={!!d().dpi_running} warnOff />)}
 										{row(t('DPI mode'), () => (
-											<span style={{ 'font-family': 'var(--font-mono)' }}>{d().dpi_mode || '—'}</span>
+											<span>{d().dpi_mode || '—'}</span>
 										))}
 										{row(t('DNS classify running'), () => <BoolCell on={!!d().classify_running} />)}
 										{row(t('IP class map entries'), () => <span style={monoNum}>{fmtCount(d().map_entries)}</span>)}
