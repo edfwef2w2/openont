@@ -40,3 +40,6 @@ git-src
 
 # agent-local working notes, not part of the shipped tree
 /AGENTS.md
+
+# Claude Code local workspace
+/.claude/
